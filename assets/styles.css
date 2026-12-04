@@ -585,6 +585,42 @@ body.modal-open { overflow: hidden; }
 .plan-sec + .d-note.accent { margin-top: 56px; }
 .plan-close { font-size: var(--fs-body); line-height: 1.85; }
 
+/* ── 12-2. 프로젝트 팝업 안 문서 (06 기능 요구 정의서) ── */
+/* 프로젝트 팝업의 문서 칸: 설명 + [정의서 보기]. 누르면 같은 팝업이 template 문서로 바뀜 */
+.d-doc { display: flex; align-items: center; gap: 24px; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 2px; }
+.d-doc > div { flex: 1; min-width: 0; }
+.d-doc h5 { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); letter-spacing: -0.02em; }
+.d-doc p { margin-top: 4px; font-size: var(--fs-label); line-height: 1.65; color: var(--sub); }
+.d-doc .sp-plan-btn { flex: none; margin-right: 0; }
+/* 문서 → 프로젝트 팝업으로 돌아가기 */
+.rq-back {
+  display: inline-block; margin-bottom: 20px; padding: 0; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: var(--fs-label); font-weight: 600; color: var(--muted);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 0.2s;
+}
+.rq-back:hover, .rq-back:focus-visible { color: var(--accent); }
+.rq-back.is-bottom { margin: 56px 0 0; }
+/* 문서 정보 4칸 */
+.rq-info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
+.rq-info > div { padding: 0 16px; border-left: 1px solid var(--line); }
+.rq-info > div:first-child { padding-left: 0; border-left: 0; }
+.rq-info dt { font-size: 12px; font-weight: 600; color: var(--muted); }
+.rq-info dd { margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.rq-notice { margin-top: 12px; font-size: var(--fs-label); line-height: 1.7; color: var(--sub); }
+/* AS-IS 아래 TO-BE: 초록 이름표 */
+.plan-asis + .plan-asis { margin-top: 10px; }
+.plan-asis.is-tobe { border-color: #7dbf9e; }
+.plan-asis.is-tobe .plan-asis-k { background: var(--accent); color: #fff; }
+/* 표시 예시: 잘못된 칸만 빨간색 */
+.rq-mock { margin: 0; padding: 18px 20px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
+.rq-mock-tag { display: inline-block; margin-bottom: 14px; padding: 2px 10px; border-radius: 12px; background: #f6e9e4; font-size: 12px; font-weight: 700; color: #9e3d27; }
+.rq-mock-bar { padding: 10px 14px; background: #edede8; border-radius: 2px 2px 0 0; font-size: var(--fs-label); font-weight: 700; color: var(--ink); }
+.rq-mock table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.rq-mock th { padding: 9px 14px; border-bottom: 1px solid var(--ink); text-align: left; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.rq-mock td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rq-mock td.is-err { background: #f6e9e4; box-shadow: inset 0 0 0 1px #b04a33; color: #9e3d27; font-weight: 600; }
+.rq-mock figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-label); line-height: 1.6; color: var(--sub); }
+
 /* ── 13. 반응형 ──────────────────────────────────────── */
 @media (max-width: 1080px) {
   :root { --pad: 32px; }
@@ -673,6 +709,12 @@ body.modal-open { overflow: hidden; }
   .plan-if-item { grid-template-columns: 1fr; }
   .plan-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .plan-table { min-width: 560px; }
+  /* 06 정의서: 정보 4칸 → 2칸, 문서 칸은 버튼을 아래로 */
+  .rq-info { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+  .rq-info > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .d-doc { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 20px 22px; }
+  .rq-mock { padding: 16px 14px 14px; }
+  .rq-mock-bar, .rq-mock table { min-width: 520px; }
 }
 @media (max-width: 640px) {
   :root { --pad: 20px; --gutter: 16px; }

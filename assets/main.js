@@ -252,6 +252,22 @@
       showModal(spPlanBtn, spPlanTpl.content.cloneNode(true));
     });
   }
+  /* 8-2) 프로젝트 팝업 안 문서: [정의서 보기](data-doc)는 같은 팝업에 template 문서를 띄우고,
+     [돌아가기](data-doc-back)는 해당 프로젝트 팝업으로 되돌림. 닫으면 처음 누른 카드로 포커스가 돌아감 */
+  modalBody.addEventListener('click', function (e) {
+    var docBtn = e.target.closest('[data-doc]');
+    if (docBtn) {
+      var tpl = document.getElementById(docBtn.dataset.doc);
+      if (tpl) showModal(lastFocused, tpl.content.cloneNode(true));
+      return;
+    }
+    var backBtn = e.target.closest('[data-doc-back]');
+    if (backBtn) {
+      var card = document.getElementById(backBtn.dataset.docBack);
+      if (card) openModal(card);
+    }
+  });
+
   /* 기획서 목차: 주소창 해시를 바꾸지 않고 팝업 안에서만 해당 구역으로 이동 */
   modalBody.addEventListener('click', function (e) {
     var a = e.target.closest('.plan-toc a');

@@ -581,6 +581,17 @@
             <li><div class="d-box">대안 제안</div><p>기존 화면과 단계는 그대로 두고, 발급 정보에 조건값을 걸어 조건에 맞지 않는 데이터를 바로 표시하는 방식 제안</p></li>
             <li><div class="d-box">반영</div><p>화면을 바꾸지 않아 개발 부담이 적은 방식으로 반영</p></li>
           </ol>
+          <h4 class="d-label">기능 요구 정의서</h4>
+          <div class="d-doc">
+            <div>
+              <h5>요구 4건 · 조건값 5개 · 완료 기준 4개</h5>
+              <p>개발팀에 요청할 때 정리한 요구, 범위, 조건값 목록, 완료 기준을 공개용으로 다시 작성했습니다.</p>
+            </div>
+            <button type="button" class="sp-plan-btn" data-doc="p06SpecTpl">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 1.5V5H13M6.5 8.5h4M6.5 11h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              정의서 보기
+            </button>
+          </div>
           <div class="d-note accent">
             <h4>결과·산출물</h4>
             <ul>
@@ -595,6 +606,168 @@
             </ul>
           </div>
         </div>
+
+        <template id="p06SpecTpl">
+          <button type="button" class="rq-back" data-doc-back="project-06">← 프로젝트 06으로 돌아가기</button>
+          <div class="work-side">
+            <span class="work-no">프로젝트 06 · 기능 요구 정의서</span>
+            <h3 id="modalTitle">대량 발급 오류 조기 표시</h3>
+            <p class="work-sub">법인카드 대량 발급 도중에 잘못 입력된 값을 바로 표시하기 위한 기능 요구</p>
+            <span class="work-meta parts"><span>현대카드</span><span>2023</span><span>개발 협업</span></span>
+          </div>
+
+          <dl class="rq-info">
+            <div><dt>대상</dt><dd>법인카드 대량 발급 화면</dd></div>
+            <div><dt>요청</dt><dd>법인카드운영팀 → 개발팀</dd></div>
+            <div><dt>바꾸는 범위</dt><dd>조건값 검사만 추가</dd></div>
+            <div><dt>상태</dt><dd>반영 완료</dd></div>
+          </dl>
+          <p class="rq-notice">사내 문서를 공개용으로 다시 작성했습니다.</p>
+
+          <div class="plan-toc" role="navigation" aria-label="정의서 목차">
+            <a href="#rq-bg"><span class="k">WHY</span><span class="t">배경과 목표</span></a>
+            <a href="#rq-scope"><span class="k">SCOPE</span><span class="t">바꾸는 것과 바꾸지 않는 것</span></a>
+            <a href="#rq-fr"><span class="k">REQUIREMENTS</span><span class="t">기능 요구와 조건값 목록</span></a>
+            <a href="#rq-done"><span class="k">ACCEPTANCE</span><span class="t">예외 처리와 완료 기준</span></a>
+          </div>
+
+          <section class="plan-sec" id="rq-bg">
+            <span class="plan-key">WHY <i>01</i></span>
+            <h4 class="plan-title">배경과 목표</h4>
+            <p class="plan-lead">기업이 보낸 직원 명단으로 법인카드를 한꺼번에 발급할 때, 입력값은 마지막 단계에서만 검사했습니다. 오류 건은 그때 가서야 걸러져, 따로 빼 두었다가 수기로 다시 발급해야 했습니다.</p>
+
+            <h4 class="d-label">지금 방식과 바뀌는 방식</h4>
+            <div class="plan-asis">
+              <div class="plan-asis-head"><span class="plan-asis-k">AS-IS</span><p>오류를 마지막 단계에서야 알 수 있습니다.</p></div>
+              <ol class="plan-asis-steps">
+                <li><span class="n">01</span><b>명단 등록</b><span>기업이 보낸 직원 정보를 발급 화면에 올립니다.</span></li>
+                <li><span class="n">02</span><b>발급 처리</b><span>잘못된 값이 있어도 표시 없이 다음 단계로 넘어갑니다.</span></li>
+                <li><span class="n">03</span><b>마지막 검사</b><span>걸러진 오류 건을 따로 빼서 수기로 다시 발급합니다. 건당 30분–1시간이 걸립니다.</span></li>
+              </ol>
+            </div>
+            <div class="plan-asis is-tobe">
+              <div class="plan-asis-head"><span class="plan-asis-k">TO-BE</span><p>처리 도중에 잘못된 칸이 빨간색으로 바로 보입니다.</p></div>
+              <ol class="plan-asis-steps">
+                <li><span class="n">01</span><b>명단 등록</b><span>지금과 같은 화면에, 같은 순서로 올립니다.</span></li>
+                <li><span class="n">02</span><b>조건값 검사</b><span>조건에 맞지 않는 칸을 빨간색으로 표시합니다.</span></li>
+                <li><span class="n">03</span><b>바로 수정</b><span>표시된 칸을 그 자리에서 고친 뒤 마지막 단계로 넘깁니다.</span></li>
+              </ol>
+            </div>
+
+            <h4 class="d-label">개발 요청 근거</h4>
+            <div class="plan-table-scroll">
+              <table class="plan-table">
+                <thead><tr><th>구분</th><th>내용</th></tr></thead>
+                <tbody>
+                  <tr><td>오류 비율</td><td>고객이 정보를 잘못 입력하는 경우가 많아, 오류 비율이 50%를 넘음</td></tr>
+                  <tr><td>오류 건 처리 시간</td><td>따로 빼 두었다가 수기로 다시 발급하는 데 건당 30분–1시간</td></tr>
+                  <tr><td>제약</td><td>법인카드 시스템은 개인카드 시스템보다 개발 우선순위가 낮아, 화면을 새로 만드는 요청은 반영되기 어려움</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="plan-hmw">
+              <p>목표: 오류를 마지막 단계가 아니라 발급 처리 도중에 확인하게 해, 따로 빼서 수기로 다시 발급하는 건수를 줄입니다.</p>
+            </div>
+          </section>
+
+          <section class="plan-sec" id="rq-scope">
+            <span class="plan-key">SCOPE <i>02</i></span>
+            <h4 class="plan-title">바꾸는 것과 바꾸지 않는 것</h4>
+            <p class="plan-lead">개발 부담을 줄이려고 화면과 처리 단계는 그대로 두고, 발급 정보에 조건값 검사만 더하는 것으로 범위를 정했습니다.</p>
+
+            <dl class="plan-scope">
+              <div class="is-must"><dt>꼭 필요한 기능</dt><dd><ul class="plan-chips"><li>항목별 조건값 검사</li><li>잘못된 칸 빨간색 표시</li><li>고친 뒤 다시 검사</li></ul></dd></div>
+              <div><dt>일부러 뺀 것</dt><dd><ul class="plan-wont">
+                <li><b>화면·단계 변경</b><span>개발 부담이 커지면 우선순위에서 다시 밀리기 때문에, 지금 화면과 순서를 그대로 둡니다.</span></li>
+                <li><b>잘못된 값 자동 수정</b><span>직원 정보는 고객이 확인해 준 값으로만 고쳐야 해서, 표시만 하고 수정은 담당자가 합니다.</span></li>
+                <li><b>마지막 단계 검사 제거</b><span>조건값으로 잡지 못하는 오류도 있어, 기존 검사는 그대로 둡니다.</span></li>
+              </ul></dd></div>
+            </dl>
+          </section>
+
+          <section class="plan-sec" id="rq-fr">
+            <span class="plan-key">REQUIREMENTS <i>03</i></span>
+            <h4 class="plan-title">기능 요구와 조건값 목록</h4>
+            <p class="plan-lead">개발팀이 그대로 구현하고 확인할 수 있도록, 요구는 한 줄에 하나씩 쓰고 검사할 항목마다 조건을 정리했습니다.</p>
+
+            <h4 class="d-label">기능 요구</h4>
+            <div class="plan-table-scroll">
+              <table class="plan-table">
+                <thead><tr><th>번호</th><th>요구</th><th>내용</th><th>구분</th></tr></thead>
+                <tbody>
+                  <tr><td><code>FR-01</code></td><td>조건값 검사</td><td>발급 정보를 올리거나 고칠 때, 항목마다 정해진 조건값으로 검사합니다.</td><td><span class="plan-badge pick">필수</span></td></tr>
+                  <tr><td><code>FR-02</code></td><td>잘못된 칸 빨간색 표시</td><td>조건에 맞지 않는 칸을 빨간색으로 표시해, 명단 안에서 바로 찾을 수 있게 합니다.</td><td><span class="plan-badge pick">필수</span></td></tr>
+                  <tr><td><code>FR-03</code></td><td>고친 뒤 다시 검사</td><td>빨간색으로 표시된 칸을 고치면 다시 검사하고, 조건에 맞으면 표시를 지웁니다.</td><td><span class="plan-badge pick">필수</span></td></tr>
+                  <tr><td><code>FR-04</code></td><td>기존 화면·단계 유지</td><td>화면 구성, 처리 순서, 마지막 단계 검사는 바꾸지 않습니다.</td><td><span class="plan-badge no">제약</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4 class="d-label">표시 예시</h4>
+            <figure class="rq-mock">
+              <span class="rq-mock-tag">예시 화면 · 가상 데이터</span>
+              <div class="plan-table-scroll">
+                <div class="rq-mock-bar">대량 발급 명단</div>
+                <table>
+                  <thead><tr><th>번호</th><th>성명</th><th>영문 성명</th><th>주민등록번호</th><th>휴대폰 번호</th></tr></thead>
+                  <tbody>
+                    <tr><td>001</td><td class="is-err">김하나</td><td>KIM HANA</td><td>900101-1******</td><td>01012345678</td></tr>
+                    <tr><td>002</td><td>이두리</td><td>LEE DURI</td><td>920315-2******</td><td>01023456789</td></tr>
+                    <tr><td>003</td><td>박세나</td><td>PARK SENA</td><td class="is-err">930510-2*****</td><td>01034567890</td></tr>
+                    <tr><td>004</td><td class="is-err">김하나</td><td>KIM HANA</td><td>950720-2******</td><td>01045678901</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption>003은 주민등록번호가 12자리, 001과 004는 이름이 같아 해당 칸이 빨간색으로 표시됩니다. 나머지 칸과 화면 구성은 그대로입니다.</figcaption>
+            </figure>
+
+            <h4 class="d-label">조건값 목록</h4>
+            <div class="plan-table-scroll">
+              <table class="plan-table">
+                <thead><tr><th>항목</th><th>조건</th></tr></thead>
+                <tbody>
+                  <tr><td>성명</td><td>한글 15자 이내, 영문 30자 이내</td></tr>
+                  <tr><td>영문 성명</td><td>30자 이내</td></tr>
+                  <tr><td>주민등록번호<br />(외국인등록번호)</td><td>13자리</td></tr>
+                  <tr><td>휴대폰 번호</td><td>숫자 10–11자리, 01로 시작</td></tr>
+                  <tr><td>중복 등록</td><td>같은 명단 안에 주민등록번호가 같거나 이름이 같은 사람이 없음</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="plan-sec" id="rq-done">
+            <span class="plan-key">ACCEPTANCE <i>04</i></span>
+            <h4 class="plan-title">예외 처리와 완료 기준</h4>
+            <p class="plan-lead">조건값으로 잡을 수 없는 경우를 먼저 나누고, 개발이 끝났을 때 무엇을 확인하면 되는지 정했습니다.</p>
+
+            <h4 class="d-label">예외 처리</h4>
+            <div class="plan-table-scroll">
+              <table class="plan-table">
+                <thead><tr><th>상황</th><th>예시</th><th>처리</th></tr></thead>
+                <tbody>
+                  <tr><td>형식은 맞지만 실제와 다른 정보</td><td>자릿수는 맞지만 다른 사람의 주민등록번호</td><td>조건값으로는 알 수 없어, Into에 탑재된 본인인증 시스템으로 걸러냄</td></tr>
+                  <tr><td>고객 확인이 있어야 고칠 수 있는 값</td><td>영문 성명 철자</td><td>빨간색 표시를 둔 채 담당자가 고객에게 확인하고, 받은 값으로 고침</td></tr>
+                  <tr><td>한 사람에게 오류가 여러 개</td><td>주민등록번호와 휴대폰 번호가 모두 틀림</td><td>틀린 칸을 모두 빨간색으로 표시</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-note accent">
+              <h4>완료 기준</h4>
+              <ul>
+                <li>조건값 목록의 항목마다 조건에 맞지 않는 값을 넣으면, 그 칸이 빨간색으로 표시된다</li>
+                <li>조건에 맞는 값은 표시되지 않는다 (정상 건을 오류로 잡지 않는다)</li>
+                <li>빨간색으로 표시된 칸을 고치면 다시 검사해 표시가 사라진다</li>
+                <li>화면 구성, 처리 순서, 마지막 단계 검사 결과는 바뀌지 않는다</li>
+              </ul>
+            </div>
+            <p class="d-roles-note">요구, 범위, 조건값 목록, 완료 기준은 제가 정리했고, 구현 방식은 개발팀과 협의해 정했습니다.</p>
+          </section>
+
+          <button type="button" class="rq-back is-bottom" data-doc-back="project-06">← 프로젝트 06으로 돌아가기</button>
+        </template>
       </article>
 
       <article class="work-card is-compact" id="project-07" tabindex="0" role="button" aria-label="출고·계약 데이터 정합성 관리 자세히 보기">
