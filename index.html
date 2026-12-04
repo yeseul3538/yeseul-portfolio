@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>유예슬 | 운영 기획 포트폴리오</title>
-<meta name="description" content="같은 일을 두 번 하지 않도록 구조를 만듭니다. 카드사와 VAN 대리점에서 4년 동안 미납금 회수, 주문 경로 수기 매칭, 법인카드 재발급처럼 돈과 시간이 새던 일을 데이터로 찾아 줄여 온 운영 기획자 유예슬입니다." />
+<meta name="description" content="같은 일을 두 번 하지 않도록 구조를 만듭니다. 카드사와 VAN 대리점에서 4년 동안 미납금, 주문 경로 수기 매칭, 법인카드 수기 재발급처럼 돈과 시간이 새던 일을 데이터로 찾아 줄여 온 운영 기획자 유예슬입니다." />
 <meta name="author" content="Yeseul You" />
 <meta name="theme-color" content="#f2f2ee" />
 <meta property="og:type" content="website" />
@@ -50,7 +50,7 @@
       <p class="hero-id"><span class="hero-name">유예슬</span><span class="hero-role">운영 기획</span></p>
       <p class="hero-eyebrow parts"><span>운영 경력 4년 4개월</span><span>현대카드 · 아이샵케어</span></p>
       <h1 class="hero-title">같은 일을 <span class="nb">두 번 하지 않도록</span><br />구조를 만듭니다</h1>
-      <p class="hero-sub">미납금 회수, 주문 경로 수기 매칭, <span class="nb">법인카드 재발급처럼</span><br class="br-pc" /> 돈과 시간이 새던 일을 데이터로 찾아 줄여 왔습니다</p>
+      <p class="hero-sub">미납금, 주문 경로 수기 매칭, <span class="nb">법인카드 수기 재발급처럼</span><br class="br-pc" /> 돈과 시간이 새던 일을 데이터로 찾아 줄여 왔습니다</p>
       <div class="hero-actions">
         <a class="btn btn-accent" href="#works">프로젝트 보기</a>
         <a class="btn btn-outline" href="#contact">연락하기</a>
@@ -106,7 +106,7 @@
           <span class="career-now-k">그 외 이력</span>
           <ul class="career-etc">
             <li>
-              <div class="career-top"><b>호주 워킹홀리데이</b><span>2026.08 – 2027.02</span></div>
+              <div class="career-top"><b>호주 워킹홀리데이</b><span class="parts"><span>2026.08 – 현재</span><span>2027.02 종료 예정</span></span></div>
               <p class="parts"><span>Ello Group · Sushia</span><span>현지 매장 근무</span></p>
             </li>
             <li>
@@ -219,7 +219,7 @@
           <ol class="d-flow">
             <li><div class="d-box">정책 진단</div><p>잔액이 미납금 전체보다 많을 때만 출금하는 방식 때문에, 잔액이 적은 가맹점은 한 번도 출금되지 않고 미납만 쌓이고 있었음</p></li>
             <li><div class="d-box">바꾸기 전 손익 계산</div><p>부분 출금으로 바꾸기 전, 잔액 200원 미만에서는 이체 수수료가 출금액보다 커지는 <b>역전 구간</b> 발견 → <b>최소 출금 단위 1,000원</b>으로 차단. 월 CMS 1,000원 미만 소액 가맹점은 금액대별로 따로 계산해 어디까지 출금할지 정하는 근거로 씀</p></li>
-            <li><div class="d-box">감지와 분류</div><p>미납 데이터를 새로 구축하고, 월 청구액 약 2억 원 가운데 <b>약 2,300만 원</b> 규모(2026년 4월 기준)의 미납을 장기·고액·일반으로 분류. 국세청 휴·폐업 자동 조회(30분 주기)로 폐업 가맹점은 따로 관리</p></li>
+            <li><div class="d-box">감지와 분류</div><p>미납 데이터를 새로 구축하고, 월 청구액의 <b>10%가 넘던</b> 미납(2026년 4월 기준)을 장기·고액·일반으로 분류. 국세청 휴·폐업 자동 조회(30분 주기)로 폐업 가맹점은 따로 관리</p></li>
             <li><div class="d-box">월간 회수 일정</div><p>정상 가맹점은 매월 <b>5·10·14·20·30일</b> 잔액만큼 부분 출금하고, 실패하면 다음 영업일부터 <b>전화·알림톡</b>으로 안내. 휴·폐업 가맹점은 매월 <b>5·15·30일</b> 문자로 안내. 6개월간 입금이 없으면 외부 추심사로 넘기는 기준 수립</p></li>
             <li><div class="d-box">사유별 대응</div><p>미납 사유를 응답·무응답 고객별 8가지(납부 불응, 계약서 미서명, 일시적 현금 부족 등)로 나누고, 사유별 대응안과 협업 부서 정리</p></li>
             <li><div class="d-box">주간 보고</div><p>폐업·운영 가맹점별 고액·장기·일반 미납과 출금일별 성공률을 매주 팀 회의에 보고, 리더 회의 의사결정 자료로 사용</p></li>
@@ -923,7 +923,6 @@
           </div>
         </div>
 
-        <!-- 기획서 (Why · What · How · If): [기획서 확인하기]를 누르면 프로젝트 팝업에 그대로 복사해 보여 줌 -->
         <template id="spPlanTpl">
           <div class="work-side">
             <span class="work-no">사이드 프로젝트 · 기획서</span>
@@ -1200,10 +1199,9 @@
 
     <div class="contact-grid">
       <a class="contact-card" href="mailto:easter3538@naver.com"><b>이메일</b><span>easter3538@naver.com</span></a>
-      <a class="contact-card" href="https://drive.google.com/uc?export=download&amp;id=1CVNI4I3X5qCDlHsECUwkG1LrW0fK2cJG" target="_blank" rel="noopener noreferrer"><b>이력서</b><span>PDF 다운로드</span></a>
+      <a class="contact-card" href="https://drive.google.com/file/d/1CVNI4I3X5qCDlHsECUwkG1LrW0fK2cJG/view" target="_blank" rel="noopener noreferrer"><b>이력서</b><span>PDF 보기</span></a>
       <a class="contact-card" href="https://app.notion.com/p/Resume-1b3518dc10ce80929964cc9c649ad2d5?source=copy_link" target="_blank" rel="noopener noreferrer"><b>노션</b><span>1페이지 요약 이력서</span></a>
       <a class="contact-card" href="https://www.linkedin.com/in/yeseul-you" target="_blank" rel="noopener noreferrer"><b>링크드인</b><span>linkedin.com/in/yeseul-you</span></a>
-      <a class="contact-card" href="https://github.com/yeseul3538/yeseul-portfolio" target="_blank" rel="noopener noreferrer"><b>깃허브</b><span>yeseul3538/yeseul-portfolio</span></a>
     </div>
   </div>
 </section>
