@@ -185,21 +185,30 @@
   var modal = $('#modal');
   var modalBody = $('#modalBody');
   var modalClose = $('#modalClose');
+  var modalPanel = $('.modal-panel', modal);
   var lastFocused = null;
 
-  function openModal(card) {
-    lastFocused = card;
-    var head = $('.work-side', card).cloneNode(true);
-    var title = $('h3', head);
-    title.id = 'modalTitle';
+  /* 팝업 공통: 내용을 채우고 열기. 닫으면 연 버튼(카드)으로 포커스를 돌려줌 */
+  function showModal(opener, content) {
+    lastFocused = opener;
     modalBody.innerHTML = '';
-    modalBody.appendChild(head);
-    modalBody.insertAdjacentHTML('beforeend', $('.work-detail', card).innerHTML);
+    modalBody.appendChild(content);
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    $('.modal-panel', modal).scrollTop = 0;
+    modalPanel.scrollTop = 0;
     modalClose.focus();
+  }
+
+  function openModal(card) {
+    var content = document.createDocumentFragment();
+    var head = $('.work-side', card).cloneNode(true);
+    $('h3', head).id = 'modalTitle';
+    content.appendChild(head);
+    var body = document.createElement('div');
+    body.innerHTML = $('.work-detail', card).innerHTML;
+    while (body.firstChild) content.appendChild(body.firstChild);
+    showModal(card, content);
   }
 
   function closeModal() {
@@ -233,6 +242,24 @@
     spPanel.hidden = !open;
     if (open && !spFrame.getAttribute('src')) spFrame.src = spFrame.dataset.src;
     spToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  /* 8-1) 사이드 프로젝트 기획서 — 버튼을 누르면 template 내용을 프로젝트 팝업에 띄움 */
+  var spPlanBtn = $('#spPlanBtn');
+  var spPlanTpl = $('#spPlanTpl');
+  if (spPlanBtn && spPlanTpl) {
+    spPlanBtn.addEventListener('click', function () {
+      showModal(spPlanBtn, spPlanTpl.content.cloneNode(true));
+    });
+  }
+  /* 기획서 목차: 주소창 해시를 바꾸지 않고 팝업 안에서만 해당 구역으로 이동 */
+  modalBody.addEventListener('click', function (e) {
+    var a = e.target.closest('.plan-toc a');
+    if (!a) return;
+    var target = $(a.getAttribute('href'), modalBody);
+    if (!target) return;
+    e.preventDefault();
+    modalPanel.scrollTo({ top: target.offsetTop - 24, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
   /* 9) 바닥글 연도 — 공개하는 해에 맞춰 자동으로 바뀜 */
