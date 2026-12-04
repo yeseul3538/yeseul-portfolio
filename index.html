@@ -48,7 +48,7 @@
   <div class="hero-inner">
     <div class="hero-lead">
       <p class="hero-id"><span class="hero-name">유예슬</span><span class="hero-role">운영 기획</span></p>
-      <p class="hero-eyebrow parts"><span>운영 경력 4년 4개월</span><span>현대카드 · 아이샵케어</span></p>
+      <p class="hero-eyebrow parts"><span>결제·계약 운영 4년 4개월</span><span>현대카드 · 아이샵케어</span></p>
       <h1 class="hero-title">같은 일을 <span class="nb">두 번 하지 않도록</span><br />구조를 만듭니다</h1>
       <p class="hero-sub">미납금, 주문 경로 수기 매칭, <span class="nb">법인카드 수기 재발급처럼</span><br class="br-pc" /> 돈과 시간이 새던 일을 데이터로 찾아 줄여 왔습니다</p>
       <div class="hero-actions">
@@ -82,9 +82,15 @@
         <p><b>현대카드</b>에서 2년, <b>아이샵케어</b>에서 2년 4개월 동안 법인카드와 가맹점의 결제·계약 운영을 맡았습니다. 담당자마다 다르게 처리하던 일은 <b>조건별 처리표와 SOP</b>로 정리해, 누가 맡아도 같은 결과가 나오게 했습니다.</p>
         <p><b>현대카드 법인카드운영팀</b>: 250여 개 법인 담당. 수작업 시간을 근거로 개발을 요청해 일괄 재발급을 비롯한 시스템·화면 개선을 반영했습니다. 아메리칸 익스프레스 상품 출시 전에는 상품팀, 개발팀과 함께 카드 발급부터 사용 내역 확인까지 전산 전반을 직접 점검했습니다.</p>
         <p><b>아이샵케어 Operation Team</b>: 영업지원 2명에서 20명 규모 운영팀으로 커지는 동안 미납·위약금·계약 기준을 만들고, 직접 정리한 문서로 <b>신규 입사자 8명</b>을 교육했습니다. 입사 직후에는 카드사 한 곳의 수수료 입금 누락 약 200만 원을 찾아 바로잡았습니다.</p>
-        <ul class="chips">
-          <li>가맹점 운영</li><li>결제·정산</li><li>계약·위약금</li><li>SOP 설계</li><li>예외 처리 기준</li><li>업무 자동화</li>
-        </ul>
+        <div class="domain">
+          <h3 class="domain-k">다뤄 본 도메인</h3>
+          <dl class="domain-list">
+            <div><dt>결제·정산</dt><dd>CMS 자동이체 · 미납 회수 · VAN 카드 결제 중계 · PG 전자결제대행</dd></div>
+            <div><dt>가맹점 계약</dt><dd>위약금 · 해지·폐업 · 모두싸인 전자계약</dd></div>
+            <div><dt>법인카드</dt><dd>대량 발급 · 일괄 재발급 · 신규 상품 출시 점검</dd></div>
+            <div><dt>단말기·ERP</dt><dd>POS · CAT 단말기 · 토스 프론트 · 이카운트 · 아마란스</dd></div>
+          </dl>
+        </div>
       </div>
 
       <div class="about-card">
@@ -562,7 +568,7 @@
           <div class="d-note">
             <h4>목표</h4>
             <ul>
-              <li>오류를 마지막 단계가 아니라 발급 처리 도중에 확인하게 해, 따로 처리하는 건수 줄이기</li>
+              <li>오류를 마지막 단계가 아니라 발급 처리 도중에 확인하고 그 자리에서 고치게 해, 오류 건당 처리 시간(30분–1시간) 줄이기</li>
             </ul>
           </div>
           </div>
@@ -667,7 +673,7 @@
             </div>
 
             <div class="plan-hmw">
-              <p>목표: 오류를 마지막 단계가 아니라 발급 처리 도중에 확인하게 해, 따로 빼서 수기로 다시 발급하는 건수를 줄입니다.</p>
+              <p>목표: 오류를 마지막 단계가 아니라 발급 처리 도중에 확인하고 그 자리에서 고치게 해, 오류 건당 처리 시간(지금 30분–1시간)을 줄입니다.</p>
             </div>
           </section>
 
@@ -719,7 +725,7 @@
                   </tbody>
                 </table>
               </div>
-              <figcaption>003은 주민등록번호가 12자리, 001과 004는 이름이 같아 해당 칸이 빨간색으로 표시됩니다. 나머지 칸과 화면 구성은 그대로입니다.</figcaption>
+              <figcaption>003은 주민등록번호가 12자리, 001과 004는 주민등록번호는 다르지만 이름이 같아 확인이 필요하므로 해당 칸이 빨간색으로 표시됩니다. 나머지 칸과 화면 구성은 그대로입니다.</figcaption>
             </figure>
 
             <h4 class="d-label">조건값 목록</h4>
@@ -727,7 +733,7 @@
               <table class="plan-table">
                 <thead><tr><th>항목</th><th>조건</th></tr></thead>
                 <tbody>
-                  <tr><td>성명</td><td>한글 15자 이내, 영문 30자 이내</td></tr>
+                  <tr><td>성명</td><td>한글이면 15자 이내, 영문이면 30자 이내</td></tr>
                   <tr><td>영문 성명</td><td>30자 이내</td></tr>
                   <tr><td>주민등록번호<br />(외국인등록번호)</td><td>13자리</td></tr>
                   <tr><td>휴대폰 번호</td><td>숫자 10–11자리, 01로 시작</td></tr>
@@ -747,8 +753,7 @@
               <table class="plan-table">
                 <thead><tr><th>상황</th><th>예시</th><th>처리</th></tr></thead>
                 <tbody>
-                  <tr><td>형식은 맞지만 실제와 다른 정보</td><td>자릿수는 맞지만 다른 사람의 주민등록번호</td><td>조건값으로는 알 수 없어, Into에 탑재된 본인인증 시스템으로 걸러냄</td></tr>
-                  <tr><td>고객 확인이 있어야 고칠 수 있는 값</td><td>영문 성명 철자</td><td>빨간색 표시를 둔 채 담당자가 고객에게 확인하고, 받은 값으로 고침</td></tr>
+                  <tr><td>형식은 맞지만 실제와 다른 정보</td><td>자릿수는 맞지만 다른 사람의 주민등록번호</td><td>조건값으로는 알 수 없어, 사내 시스템의 본인인증 단계에서 걸러냄</td></tr>                  <tr><td>고객 확인이 있어야 고칠 수 있는 값</td><td>영문 성명 철자</td><td>빨간색 표시를 둔 채 담당자가 고객에게 확인하고, 받은 값으로 고침</td></tr>
                   <tr><td>한 사람에게 오류가 여러 개</td><td>주민등록번호와 휴대폰 번호가 모두 틀림</td><td>틀린 칸을 모두 빨간색으로 표시</td></tr>
                 </tbody>
               </table>
@@ -1263,41 +1268,40 @@
   <div class="wrap">
     <header class="sec-head">
       <span class="eyebrow">업무 도구</span>
-      <h2>도구·도메인</h2>
-      <p class="sec-sub">실제 업무에서 쓴 도구와, 그 도구로 한 일입니다.</p>
+      <h2>도구</h2>
+      <p class="sec-sub">실제 업무에서 쓴 도구와, 그 도구를 쓴 프로젝트입니다.</p>
     </header>
 
-    <div class="spec-group">
-      <h3>자동화</h3>
-      <p class="spec-head"><span>도구</span><span>한 일</span></p>
-      <dl class="spec">
-        <div><dt>Apps Script</dt><dd><span>국세청 휴·폐업 30분 주기 자동 조회</span><span>인입 경로 자동 분류</span><span>장비추가 계약서 미서명 자동 알림</span></dd></div>
-        <div><dt>Zapier</dt><dd><span>출고 요청 48시간 미확인 시 담당자 자동 메일</span><span>시트 → Slack 자동 업로드</span></dd></div>
-        <div><dt>Slack Workflow·Webhook</dt><dd><span>해지·폐업 접수 → 시트 자동 기록·후속 처리 알림</span><span>분류 결과 실시간 공유</span></dd></div>
-      </dl>
-    </div>
-
-    <div class="spec-group">
-      <h3>도메인 이해</h3>
-      <p class="spec-head"><span>분야</span><span>다뤄 본 것</span></p>
-      <dl class="spec">
-        <div><dt>결제·정산</dt><dd><span>CMS 자동이체 출금</span><span>VAN 카드 결제 중계망</span><span>PG 전자결제대행</span></dd></div>
-        <div><dt>결제 단말기</dt><dd><span>POS, CAT 카드 단말기, 토스 프론트</span></dd></div>
-        <div><dt>ERP·전자계약</dt><dd><span>이카운트, 아마란스 (ERP)</span><span>모두싸인 (전자계약)</span></dd></div>
-        <div><dt>채널톡·솔라피</dt><dd><span>미납 안내 알림톡</span><span>휴·폐업 안내 문자 발송</span></dd></div>
-      </dl>
-    </div>
-
-    <div class="spec-group">
-      <h3>데이터 정리·기획</h3>
-      <p class="spec-head"><span>도구</span><span>한 일</span></p>
-      <dl class="spec">
-        <div><dt>Excel</dt><dd><span>피벗 테이블·그래프로 보고서 작성</span></dd></div>
-        <div><dt>Google Sheets</dt><dd><span>해지·폐업 접수 자동 기록</span><span>인입 경로별 주간 집계·전주 대비 리포트</span><span>출고 ↔ 계약서 월간 대조</span></dd></div>
-        <div><dt>데이터 설계</dt><dd><span>인입 경로·담당자별 분류 데이터 항목 설계</span><span>Data팀 KPI 대시보드의 기초 데이터로 사용</span></dd></div>
-        <div><dt>Figma</dt><dd><span>위약금 계산기 3단계 UI 와이어프레임·플로우</span><span>신규 입사자용 고객 여정 도식 (FigJam)</span></dd></div>
-        <div><dt>기본 도구</dt><dd><span>Notion, Google Workspace</span></dd></div>
-      </dl>
+    <div class="tools">
+      <p class="tools-head"><span>쓴 방식</span><span><span>도구</span><span>쓴 프로젝트</span></span></p>
+      <div class="tool-group">
+        <h3>직접 만듦</h3>
+        <dl>
+          <div><dt>Apps Script</dt><dd><a class="ref" href="#project-01">미납 관리 체계</a><a class="ref" href="#project-03">인입 경로 자동 분류</a><a class="ref" href="#project-08">미서명 자동 추적</a></dd></div>
+          <div><dt>Slack Workflow·Webhook</dt><dd><a class="ref" href="#project-02">해지·폐업 조기 감지</a><a class="ref" href="#project-03">인입 경로 자동 분류</a></dd></div>
+          <div><dt>Zapier</dt><dd><a class="ref" href="#project-07">출고·계약 정합성</a></dd></div>
+        </dl>
+      </div>
+      <div class="tool-group">
+        <h3>분석·보고</h3>
+        <dl>
+          <div><dt>Google Sheets</dt><dd><a class="ref" href="#project-01">미납 관리 체계</a><a class="ref" href="#project-02">해지·폐업 조기 감지</a><a class="ref" href="#project-03">인입 경로 자동 분류</a><a class="ref" href="#project-07">출고·계약 정합성</a><a class="ref" href="#project-08">미서명 자동 추적</a></dd></div>
+          <div><dt>Excel</dt><dd><span class="tool-note">피벗 테이블·그래프로 보고서 작성</span></dd></div>
+        </dl>
+      </div>
+      <div class="tool-group">
+        <h3>기획·문서</h3>
+        <dl>
+          <div><dt>Figma · FigJam</dt><dd><a class="ref" href="#project-05">위약금 통합 계산기</a><a class="ref" href="#sop-02">고객 여정 도식</a></dd></div>
+          <div><dt>Notion</dt><dd><a class="ref" href="#sop-03">사내 문답집</a></dd></div>
+        </dl>
+      </div>
+      <div class="tool-group">
+        <h3>고객 안내</h3>
+        <dl>
+          <div><dt>채널톡 · 솔라피</dt><dd><a class="ref" href="#project-01">미납 관리 체계</a></dd></div>
+        </dl>
+      </div>
     </div>
 
   </div>

@@ -209,10 +209,13 @@ nav.on-dark .nav-burger span, .nav-burger[aria-expanded="true"] span { backgroun
 .about-text p { max-width: 38em; margin-bottom: 16px; font-size: var(--fs-body); line-height: 1.9; }
 .about-text p:first-child { margin-bottom: 28px; font-size: var(--fs-lead); line-height: 1.75; color: var(--ink); letter-spacing: -0.02em; }
 
-/* 역량 키워드: 알약 대신 선으로 나뉜 표 */
-.chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); max-width: 38em; margin-top: 40px; border-top: 1px solid var(--ink); }
-.chips li { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-label); font-weight: 600; color: var(--ink); }
-.chips li::before { content: ""; flex-shrink: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+/* 다뤄 본 도메인: 한 줄 = 분야 | 다뤄 본 것 (도구 섹션에서 옮겨 옴) */
+.domain { max-width: 38em; margin-top: 40px; }
+.domain-k { padding-bottom: 10px; border-bottom: 1px solid var(--ink); font-size: var(--fs-label); font-weight: 600; color: var(--muted); }
+.domain-list > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: var(--gutter); align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.domain-list dt { display: flex; align-items: center; gap: 10px; font-size: var(--fs-label); font-weight: 600; color: var(--ink); }
+.domain-list dt::before { content: ""; flex-shrink: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.domain-list dd { font-size: var(--fs-body); line-height: 1.7; color: var(--text); }
 
 .career-head { display: flex; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
 .career-head h3 { font-size: var(--fs-body); letter-spacing: -0.01em; }
@@ -360,25 +363,23 @@ nav.on-dark .nav-burger span, .nav-burger[aria-expanded="true"] span { backgroun
 .sp-frame iframe { display: block; width: 100%; height: 620px; border: 0; background: #fff; }
 
 /* ── 9. 도구 ─────────────────────────────────────────── */
-/* 두 칸 표: 레일에 표 제목, 오른쪽에 '이름 | 한 일' */
-.spec-group {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline;
-  padding: 28px 0 40px; border-top: 1px solid var(--ink);
-}
-.spec-group h3 { grid-column: 1 / span 4; grid-row: 1; font-size: var(--fs-lead); letter-spacing: -0.02em; }
-.spec-head, .spec { grid-column: 5 / -1; }
-/* 이름 칸 3 : 내용 칸 5 (오른쪽 8칸을 나눔) */
-.spec-head, .spec > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); column-gap: var(--gutter); }
-.spec-head { grid-row: 1; padding-bottom: 10px; border-bottom: 1px solid var(--line-2); font-size: var(--fs-label); color: var(--muted); }
-.spec { grid-row: 2; }
-.spec > div { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.spec > div:last-child { border-bottom: 0; padding-bottom: 0; }
-.spec dt { font-size: var(--fs-body); font-weight: 600; line-height: 1.7; color: var(--ink); }
-.spec dd span { display: block; font-size: var(--fs-body); line-height: 1.7; }   /* span 하나 = 한 줄 */
-.spec dd span + span { margin-top: 4px; }
+/* 한 표: 레일에 쓴 방식(묶음), 오른쪽에 '도구 | 쓴 프로젝트' 한 줄씩. 한 일은 프로젝트에만 쓰고 여기서는 링크(.ref)만 */
+.tools-head, .tool-group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+.tools-head { padding-bottom: 10px; border-bottom: 1px solid var(--ink); font-size: var(--fs-label); color: var(--muted); }
+.tools-head > span:first-child { grid-column: 1 / span 4; }
+/* 도구 칸 3 : 프로젝트 칸 5 (오른쪽 8칸을 나눔, 아래 줄과 같은 비율) */
+.tools-head > span:last-child, .tool-group dl > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); column-gap: var(--gutter); }
+.tools-head > span:last-child { grid-column: 5 / -1; }
+.tool-group { align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.tool-group h3 { grid-column: 1 / span 4; font-size: var(--fs-body); letter-spacing: -0.01em; color: var(--ink); }
+.tool-group dl { grid-column: 5 / -1; }
+.tool-group dl > div { align-items: baseline; padding: 5px 0; }
+.tool-group dt { font-size: var(--fs-body); font-weight: 600; line-height: 1.7; color: var(--ink); }
+.tool-group dd { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-note { font-size: var(--fs-label); line-height: 1.7; color: var(--sub); }   /* 특정 프로젝트가 없는 도구 */
 
 /* ── 10. 자격증·이수 ─────────────────────────────────── */
-/* 도구 섹션과 같은 두 칸 표: 레일에 묶음 제목과 개수 */
+/* 두 칸 표: 레일에 묶음 제목과 개수 */
 .cert-group {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline;
   padding: 28px 0 40px; border-top: 1px solid var(--ink);
@@ -496,13 +497,13 @@ body.modal-open { overflow: hidden; }
 .plan-toc a { display: block; padding: 16px 18px 18px; text-decoration: none; border-left: 1px solid var(--line); transition: background-color 0.2s; }
 .plan-toc a:first-child { border-left: 0; }
 .plan-toc a:hover { background: var(--paper); }
-.plan-toc .k { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
-.plan-toc .t { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink); letter-spacing: -0.02em; }
+.plan-toc .k { display: block; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; color: var(--accent); }
+.plan-toc .t { display: block; margin-top: 6px; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; color: var(--ink); letter-spacing: -0.02em; }
 
 /* 구역 머리 (section 기본 여백은 쓰지 않음) */
 .plan-sec { margin-top: 72px; padding: 20px 0 0; border-top: 1px solid var(--ink); }
-.plan-key { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent); }
-.plan-key i { font-style: normal; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.plan-key { display: flex; align-items: center; gap: 10px; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; color: var(--accent); }
+.plan-key i { font-style: normal; font-weight: 400; letter-spacing: 0; color: var(--muted); }
 .plan-title { margin-top: 10px; font-family: var(--serif); font-size: var(--fs-title); line-height: 1.35; letter-spacing: -0.03em; }
 .plan-lead { margin-top: 14px; max-width: 40em; font-size: var(--fs-lead); line-height: 1.75; color: var(--text); }
 .plan-sec .d-label { margin: 44px 0 18px; }
@@ -510,8 +511,8 @@ body.modal-open { overflow: hidden; }
 /* WHY: 문제 카드 3장 · 사용자 · 문제 재정의 */
 .plan-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .plan-card { padding: 20px 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
-.plan-card .n { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); }
-.plan-card h5 { margin-top: 6px; font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); letter-spacing: -0.02em; }
+.plan-card .n { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
+.plan-card h5 { margin-top: 6px; font-size: var(--fs-lead); font-weight: 600; line-height: 1.45; color: var(--ink); letter-spacing: -0.02em; }
 .plan-card p { margin-top: 8px; font-size: var(--fs-label); line-height: 1.7; color: var(--sub); }
 .plan-who { border-top: 1px solid var(--line-2); }
 .plan-who > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -520,16 +521,16 @@ body.modal-open { overflow: hidden; }
 /* AS-IS: 지금 손으로 하는 과정 3단계 */
 .plan-asis { margin-top: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
 .plan-asis-head { display: flex; align-items: center; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
-.plan-asis-k { flex: none; padding: 3px 9px; background: var(--ink); border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; line-height: 1.5; color: var(--paper); }
+.plan-asis-k { flex: none; padding: 3px 9px; background: var(--ink); border-radius: 2px; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.12em; line-height: 1.5; color: var(--paper); }
 .plan-asis-head p { font-size: var(--fs-body); font-weight: 600; line-height: 1.6; color: var(--ink); }
 .plan-asis-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .plan-asis-steps li { padding: 16px 22px 18px; border-left: 1px solid var(--line); }
 .plan-asis-steps li:first-child { border-left: 0; }
-.plan-asis-steps .n { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
-.plan-asis-steps b { display: block; margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.plan-asis-steps .n { display: block; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.06em; color: var(--muted); }
+.plan-asis-steps b { display: block; margin-top: 4px; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; color: var(--ink); }
 .plan-asis-steps b + span { display: block; margin-top: 4px; font-size: var(--fs-label); line-height: 1.65; color: var(--sub); }
 .plan-hmw { margin-top: 28px; padding: 18px 22px; background: var(--surface); border-left: 3px solid var(--accent); border-radius: 2px; }
-.plan-hmw p { font-size: 17px; font-weight: 600; line-height: 1.7; color: var(--ink); }
+.plan-hmw p { font-size: var(--fs-lead); font-weight: 600; line-height: 1.7; color: var(--ink); }
 
 /* 표: 대안 비교 · 예외 처리 기준 */
 .plan-table { width: 100%; border-collapse: collapse; font-size: var(--fs-label); line-height: 1.65; }
@@ -537,8 +538,8 @@ body.modal-open { overflow: hidden; }
 .plan-table td { padding: 13px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text); }
 .plan-table td:first-child { font-weight: 600; color: var(--ink); }
 .plan-table tr.is-pick td { background: #eaf3ee; }
-.plan-table code, .plan-dec code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; color: var(--accent); }
-.plan-badge { display: inline-block; padding: 1px 8px; border-radius: 2px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.plan-table code, .plan-dec code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: var(--fs-label); color: var(--accent); }
+.plan-badge { display: inline-block; padding: 1px 8px; border-radius: 2px; font-size: var(--fs-label); font-weight: 600; white-space: nowrap; }
 .plan-badge.pick { background: var(--accent); color: #fff; }
 .plan-badge.now { border: 1px solid var(--line-2); color: var(--sub); }
 .plan-badge.no { border: 1px solid var(--line-2); color: var(--muted); }
@@ -547,19 +548,19 @@ body.modal-open { overflow: hidden; }
 .plan-flow { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr) 32px minmax(0, 1fr); margin-top: 28px; }
 .plan-step { padding: 18px 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
 .plan-step.ext { background: transparent; border: 1px dashed var(--line-2); }   /* 점선: 외부 서비스 */
-.plan-step .s { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); }
+.plan-step .s { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
 .plan-step.ext .s { color: var(--muted); }
-.plan-step h5 { margin-top: 4px; font-size: 17px; font-weight: 700; color: var(--ink); }
+.plan-step h5 { margin-top: 4px; font-size: var(--fs-lead); font-weight: 600; color: var(--ink); }
 .plan-step p { margin-top: 6px; font-size: var(--fs-label); line-height: 1.65; color: var(--sub); }
-.plan-arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 18px; }
+.plan-arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: var(--fs-lead); }
 .plan-sample { margin-top: 12px; padding: 16px 22px; background: var(--ink); border-radius: 2px; }
 .plan-sample > div { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; padding: 5px 0; align-items: baseline; }
-.plan-sample dt { font-size: 13px; font-weight: 600; color: var(--on-dark); }
-.plan-sample dd { font-size: 15px; color: #fff; overflow-wrap: anywhere; }
-.plan-sample mark { background: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 14px; letter-spacing: 0; color: var(--accent-on-dark); }
+.plan-sample dt { font-size: var(--fs-label); font-weight: 600; color: var(--on-dark); }
+.plan-sample dd { font-size: var(--fs-body); color: #fff; overflow-wrap: anywhere; }
+.plan-sample mark { background: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: var(--fs-label); letter-spacing: 0; color: var(--accent-on-dark); }
 .plan-scope { border-top: 1px solid var(--ink); }
 .plan-scope > div { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.plan-scope dt { padding-top: 3px; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.plan-scope dt { padding-top: 3px; font-size: var(--fs-body); font-weight: 600; color: var(--ink); line-height: 1.5; }
 .plan-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .plan-chips li { padding: 3px 10px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 2px; font-size: var(--fs-label); line-height: 1.6; color: var(--ink); }
 .plan-scope .is-must .plan-chips li { border-color: var(--accent); color: var(--accent); font-weight: 600; }
@@ -570,18 +571,18 @@ body.modal-open { overflow: hidden; }
 /* HOW: 핵심 결정 4가지 */
 .plan-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
 .plan-dec { padding: 20px 22px 22px; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 2px; }
-.plan-dec h5 { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); letter-spacing: -0.02em; }
+.plan-dec h5 { font-size: var(--fs-lead); font-weight: 600; line-height: 1.45; color: var(--ink); letter-spacing: -0.02em; }
 .plan-dec p { margin-top: 10px; font-size: var(--fs-label); line-height: 1.75; color: var(--text); }
 
 /* IF: 이런 상황이면 → 이렇게 편해짐 */
 .plan-if { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
 .plan-if-item { display: grid; grid-template-columns: 236px minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
 .plan-if-q { padding: 18px 22px; background: var(--ink); }
-.plan-if-q .k { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--accent-on-dark); }
-.plan-if-q h5 { margin-top: 4px; font-size: 16px; font-weight: 700; line-height: 1.5; color: #fff; }
+.plan-if-q .k { font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; color: var(--accent-on-dark); }
+.plan-if-q h5 { margin-top: 4px; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; color: #fff; }
 .plan-if-a { padding: 18px 24px; }
-.plan-if-a h6 { font-size: 16px; font-weight: 700; line-height: 1.5; color: var(--accent); letter-spacing: -0.02em; }
-.plan-if-a p { margin-top: 4px; font-size: 15px; line-height: 1.7; color: var(--sub); }
+.plan-if-a h6 { font-size: var(--fs-body); font-weight: 600; line-height: 1.5; color: var(--accent); letter-spacing: -0.02em; }
+.plan-if-a p { margin-top: 4px; font-size: var(--fs-body); line-height: 1.7; color: var(--sub); }
 .plan-sec + .d-note.accent { margin-top: 56px; }
 .plan-close { font-size: var(--fs-body); line-height: 1.85; }
 
@@ -589,7 +590,7 @@ body.modal-open { overflow: hidden; }
 /* 프로젝트 팝업의 문서 칸: 설명 + [정의서 보기]. 누르면 같은 팝업이 template 문서로 바뀜 */
 .d-doc { display: flex; align-items: center; gap: 24px; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--ink); border-radius: 2px; }
 .d-doc > div { flex: 1; min-width: 0; }
-.d-doc h5 { font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); letter-spacing: -0.02em; }
+.d-doc h5 { font-size: var(--fs-lead); font-weight: 600; line-height: 1.45; color: var(--ink); letter-spacing: -0.02em; }
 .d-doc p { margin-top: 4px; font-size: var(--fs-label); line-height: 1.65; color: var(--sub); }
 .d-doc .sp-plan-btn { flex: none; margin-right: 0; }
 /* 문서 → 프로젝트 팝업으로 돌아가기 */
@@ -604,8 +605,8 @@ body.modal-open { overflow: hidden; }
 .rq-info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
 .rq-info > div { padding: 0 16px; border-left: 1px solid var(--line); }
 .rq-info > div:first-child { padding-left: 0; border-left: 0; }
-.rq-info dt { font-size: 12px; font-weight: 600; color: var(--muted); }
-.rq-info dd { margin-top: 4px; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.rq-info dt { font-size: var(--fs-label); font-weight: 600; color: var(--muted); }
+.rq-info dd { margin-top: 4px; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; color: var(--ink); }
 .rq-notice { margin-top: 12px; font-size: var(--fs-label); line-height: 1.7; color: var(--sub); }
 /* AS-IS 아래 TO-BE: 초록 이름표 */
 .plan-asis + .plan-asis { margin-top: 10px; }
@@ -613,9 +614,9 @@ body.modal-open { overflow: hidden; }
 .plan-asis.is-tobe .plan-asis-k { background: var(--accent); color: #fff; }
 /* 표시 예시: 잘못된 칸만 빨간색 */
 .rq-mock { margin: 0; padding: 18px 20px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
-.rq-mock-tag { display: inline-block; margin-bottom: 14px; padding: 2px 10px; border-radius: 12px; background: #f6e9e4; font-size: 12px; font-weight: 700; color: #9e3d27; }
-.rq-mock-bar { padding: 10px 14px; background: #edede8; border-radius: 2px 2px 0 0; font-size: var(--fs-label); font-weight: 700; color: var(--ink); }
-.rq-mock table { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.rq-mock-tag { display: inline-block; margin-bottom: 14px; padding: 2px 10px; border-radius: 12px; background: #f6e9e4; font-size: var(--fs-label); font-weight: 600; color: #9e3d27; }
+.rq-mock-bar { padding: 10px 14px; background: #edede8; border-radius: 2px 2px 0 0; font-size: var(--fs-label); font-weight: 600; color: var(--ink); }
+.rq-mock table { width: 100%; border-collapse: collapse; font-size: var(--fs-label); line-height: 1.5; }
 .rq-mock th { padding: 9px 14px; border-bottom: 1px solid var(--ink); text-align: left; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .rq-mock td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rq-mock td.is-err { background: #f6e9e4; box-shadow: inset 0 0 0 1px #b04a33; color: #9e3d27; font-weight: 600; }
@@ -674,8 +675,11 @@ body.modal-open { overflow: hidden; }
   .sp-try { justify-content: flex-start; }
   .sp-frame iframe { height: 520px; }
 
-  .spec-group { display: block; padding-top: 24px; }
-  .spec-group h3 { margin-bottom: 16px; }
+  /* 도구: 칸 이름 줄을 숨기고, 쓴 방식을 묶음 위 작은 제목으로 */
+  .tools { border-top: 1px solid var(--ink); }
+  .tools-head { display: none; }
+  .tool-group { display: block; padding: 16px 0 12px; }
+  .tool-group h3 { margin-bottom: 4px; font-size: var(--fs-label); color: var(--muted); }
 
   .cert-group { display: block; padding-top: 24px; }
   .cert-group-head { margin-bottom: 16px; }
@@ -696,6 +700,8 @@ body.modal-open { overflow: hidden; }
   .plan-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plan-toc a:nth-child(3) { border-left: 0; }
   .plan-toc a:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .plan-toc a { padding: 14px 14px 16px; }
+  .plan-toc .k { letter-spacing: 0.06em; }   /* 두 칸일 때 'REQUIREMENTS'가 한 줄에 들어가게 */
   .plan-sec { margin-top: 56px; }
   .plan-cards, .plan-decisions { grid-template-columns: 1fr; }
   .plan-who > div, .plan-scope > div { grid-template-columns: 1fr; gap: 4px; }
@@ -727,15 +733,16 @@ body.modal-open { overflow: hidden; }
   .hero-eyebrow > span + span { margin-left: 0; padding-left: 0; border-left: 0; }
   .hero-sub { font-size: var(--fs-body); }
 
-  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .domain-list > div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }   /* 좁은 화면: 분야 아래에 다뤄 본 것 */
   .work-card::before { inset: 0 -12px; }
   .sp-plan-btn { flex-basis: 100%; justify-content: center; margin-right: 0; padding: 13px 16px; }   /* 휴대폰: 한 줄 전체 버튼 */
   .plan-hmw { padding: 16px 18px; }
-  .plan-hmw p { font-size: 16px; }
-  /* 좁은 화면: 칸 이름 줄을 숨기고, 이름 아래에 한 일을 쌓음 */
-  .spec-head { display: none; }
-  .spec { border-top: 1px solid var(--line-2); }
-  .spec > div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .plan-hmw p { font-size: var(--fs-body); }
+  /* 좁은 화면: 도구 이름 바로 뒤에 프로젝트 링크를 이어 붙여 줄 수를 줄임 */
+  .tool-group dl > div { display: block; padding: 4px 0; }
+  .tool-group dt { display: inline; margin-right: 8px; }
+  .tool-group dd { display: inline; }
+  .tool-group dd .ref { margin: 3px 4px 3px 0; }
   /* 좁은 화면: 칸 이름 줄을 숨기고, 이름·발급처 아래에 역량을 쌓음 */
   .cert-head { display: none; }
   .cert-list { border-top: 1px solid var(--line-2); }
