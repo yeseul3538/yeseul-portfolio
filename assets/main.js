@@ -220,9 +220,20 @@
     if (lastFocused) lastFocused.focus({ preventScroll: true });
   }
 
+  /* 문서(template)를 팝업에 띄움. 닫으면 opener(처음 누른 카드)로 포커스가 돌아감 */
+  function openDoc(btn, opener) {
+    var tpl = document.getElementById(btn.dataset.doc);
+    if (tpl) showModal(opener, tpl.content.cloneNode(true));
+  }
+
   cards.forEach(function (card) {
-    card.addEventListener('click', function () { openModal(card); });
+    card.addEventListener('click', function (e) {
+      var docBtn = e.target.closest('[data-doc]');   /* 카드 안 [정의서 보기]: 프로젝트 팝업을 거치지 않고 문서로 바로 */
+      if (docBtn) { openDoc(docBtn, card); return; }
+      openModal(card);
+    });
     card.addEventListener('keydown', function (e) {
+      if (e.target !== card) return;   /* 카드 안 버튼에서 누른 키는 그 버튼이 처리 */
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(card); }
     });
   });
@@ -256,11 +267,7 @@
      [돌아가기](data-doc-back)는 해당 프로젝트 팝업으로 되돌림. 닫으면 처음 누른 카드로 포커스가 돌아감 */
   modalBody.addEventListener('click', function (e) {
     var docBtn = e.target.closest('[data-doc]');
-    if (docBtn) {
-      var tpl = document.getElementById(docBtn.dataset.doc);
-      if (tpl) showModal(lastFocused, tpl.content.cloneNode(true));
-      return;
-    }
+    if (docBtn) { openDoc(docBtn, lastFocused); return; }
     var backBtn = e.target.closest('[data-doc-back]');
     if (backBtn) {
       var card = document.getElementById(backBtn.dataset.docBack);

@@ -593,6 +593,17 @@ body.modal-open { overflow: hidden; }
 .d-doc h5 { font-size: var(--fs-lead); font-weight: 600; line-height: 1.45; color: var(--ink); letter-spacing: -0.02em; }
 .d-doc p { margin-top: 4px; font-size: var(--fs-label); line-height: 1.65; color: var(--sub); }
 .d-doc .sp-plan-btn { flex: none; margin-right: 0; }
+/* 정의서 바로가기: 카드 머리글에 두면 목록과 팝업 맨 위에 함께 보임 */
+.doc-jump {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; justify-self: start; padding: 3px 10px;
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: 2px; cursor: pointer;
+  font: inherit; font-size: var(--fs-label); font-weight: 600; line-height: 1.6; color: var(--ink);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.doc-jump svg { flex: none; width: 14px; height: 14px; }
+.doc-jump:hover, .doc-jump:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.work-card.is-compact .doc-jump { grid-column: 5 / span 5; grid-row: 3; margin-top: 6px; }
+.modal-body .work-side .doc-jump { margin-top: 18px; }
 /* 문서 → 프로젝트 팝업으로 돌아가기 */
 .rq-back {
   display: inline-block; margin-bottom: 20px; padding: 0; background: none; border: 0; cursor: pointer;
