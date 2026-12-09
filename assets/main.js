@@ -200,7 +200,7 @@
     modalClose.focus();
   }
 
-  function openModal(card) {
+  function openModal(card, opener) {
     var content = document.createDocumentFragment();
     var head = $('.work-side', card).cloneNode(true);
     $('h3', head).id = 'modalTitle';
@@ -208,7 +208,7 @@
     var body = document.createElement('div');
     body.innerHTML = $('.work-detail', card).innerHTML;
     while (body.firstChild) content.appendChild(body.firstChild);
-    showModal(card, content);
+    showModal(opener || card, content);
   }
 
   function closeModal() {
@@ -243,6 +243,24 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { closeModal(); setMenu(false); }
   });
+
+  /* 7-1) 핵심 역량·도구의 프로젝트 이름 링크(a.ref): 목록으로 내려가지 않고 그 프로젝트 팝업을 바로 엶.
+          닫으면 누른 링크로 포커스가 돌아가 읽던 자리에서 이어 봄 */
+  $$('a.ref').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var card = document.getElementById(a.getAttribute('href').slice(1));
+      if (!card || !card.classList.contains('work-card')) return;
+      e.preventDefault();
+      openModal(card, a);
+    });
+  });
+
+  /* 7-2) 주소 끝에 #project-04처럼 붙여 보낸 링크로 들어오면 그 프로젝트 팝업을 바로 띄움 */
+  var hashCard = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (hashCard && hashCard.classList.contains('work-card')) {
+    hashCard.scrollIntoView({ block: 'center' });
+    openModal(hashCard);
+  }
 
   /* 8) 사이드 프로젝트 — 처음 펼칠 때만 iframe 로드 */
   var spToggle = $('#spToggle');
