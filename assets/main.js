@@ -281,6 +281,23 @@
       showModal(spPlanBtn, spPlanTpl.content.cloneNode(true));
     });
   }
+  /* 8-1-1) 기획 문서 바로 보기(프로젝트 섹션 머리): 정의서(data-doc)·기획서(data-plan)는 문서를 바로 띄우고,
+            data-card는 그 프로젝트 팝업을 열어 data-label과 같은 이름의 구역(예: 05 '개발 명세서')으로 이동 */
+  var docIndex = $('.doc-index');
+  if (docIndex) {
+    docIndex.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.doc) { openDoc(btn, btn); return; }
+      if (btn.hasAttribute('data-plan') && spPlanTpl) { showModal(btn, spPlanTpl.content.cloneNode(true)); return; }
+      var card = document.getElementById(btn.dataset.card || '');
+      if (!card) return;
+      openModal(card, btn);
+      var label = $$('.d-label', modalBody).filter(function (h) { return h.textContent.trim() === btn.dataset.label; })[0];
+      if (label) modalPanel.scrollTop = label.offsetTop - 24;
+    });
+  }
+
   /* 8-2) 프로젝트 팝업 안 문서: [정의서 보기](data-doc)는 같은 팝업에 template 문서를 띄우고,
      [돌아가기](data-doc-back)는 해당 프로젝트 팝업으로 되돌림. 닫으면 처음 누른 카드로 포커스가 돌아감 */
   modalBody.addEventListener('click', function (e) {
