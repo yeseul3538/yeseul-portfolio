@@ -649,7 +649,8 @@ body.modal-open { overflow: hidden; }
   /* 카드가 세로로 쌓이면 실이 왼쪽을 따라 내려오므로, 선도 위쪽 대신 왼쪽에 */
   .hero-cards { grid-template-columns: 1fr; gap: 14px; margin-top: 40px; }
   .hero-card { padding: 2px 0 2px 20px; border-top: 0; border-left: 1.5px solid var(--ink); }
-  .hero-card-n { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin-bottom: 6px; padding-bottom: 0; border-bottom: 0; font-size: var(--fs-title); }
+  /* 지표 이름 길이와 상관없이 세 카드 모두 '이름 한 줄 → 숫자 한 줄'로 맞춤 */
+  .hero-card-n { flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 6px; padding-bottom: 0; border-bottom: 0; font-size: var(--fs-title); }
 
   .about-inner { display: flex; flex-direction: column; gap: 64px; }
   .about-card { width: 100%; max-width: 38em; padding-right: 0; }
