@@ -220,6 +220,15 @@
     if (lastFocused) lastFocused.focus({ preventScroll: true });
   }
 
+  /* 열린 팝업 안에서 class 이름이 같은 칸으로 이동하고, 그 안의 첫 입력에 포커스 */
+  function jumpTo(name) {
+    var box = $('.' + name, modalBody);
+    if (!box) return;
+    modalPanel.scrollTop = box.offsetTop - 24;
+    var first = $('input:checked', box);
+    if (first) first.focus({ preventScroll: true });
+  }
+
   /* 문서(template)를 팝업에 띄움. 닫으면 opener(처음 누른 카드)로 포커스가 돌아감 */
   function openDoc(btn, opener) {
     var tpl = document.getElementById(btn.dataset.doc);
@@ -231,6 +240,8 @@
       var docBtn = e.target.closest('[data-doc]');   /* 카드 안 [정의서 보기]: 프로젝트 팝업을 거치지 않고 문서로 바로 */
       if (docBtn) { openDoc(docBtn, card); return; }
       openModal(card);
+      var jumpBtn = e.target.closest('[data-jump]');   /* 카드 안 [프로토타입 보기]: 팝업을 열고 그 칸으로 바로 */
+      if (jumpBtn) jumpTo(jumpBtn.dataset.jump);
     });
     card.addEventListener('keydown', function (e) {
       if (e.target !== card) return;   /* 카드 안 버튼에서 누른 키는 그 버튼이 처리 */
@@ -303,6 +314,8 @@
   modalBody.addEventListener('click', function (e) {
     var docBtn = e.target.closest('[data-doc]');
     if (docBtn) { openDoc(docBtn, lastFocused); return; }
+    var jumpBtn = e.target.closest('[data-jump]');
+    if (jumpBtn) { jumpTo(jumpBtn.dataset.jump); return; }
     var backBtn = e.target.closest('[data-doc-back]');
     if (backBtn) {
       var card = document.getElementById(backBtn.dataset.docBack);
@@ -319,6 +332,117 @@
     e.preventDefault();
     modalPanel.scrollTo({ top: target.offsetTop - 24, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
+
+  /* 8-3) 05 계산기 프로토타입 — 값을 바꿀 때마다 다시 계산하고 고객 안내 문자를 고쳐 씀. 처음 화면의 값은 index.html에 적혀 있음
+          월 CMS 기준: 잔여 개월 × 월 CMS ÷ 1.1   |   장비 대금 기준: 잔여 개월 × 장비 대금 ÷ 약정월 (1.1로 나누지 않음)
+          추가 청구분은 어느 쪽이든 그대로 더함. 원 미만은 반올림 */
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var digits = function (s) { return s.replace(/[^0-9]/g, ''); };
+
+  /* 금액 칸: 숫자만 남기고 천 단위 쉼표를 넣음(최대 7자리). 커서는 오른쪽에 남은 숫자 개수를 기준으로 제자리에 둠 */
+  function formatAmount(el) {
+    var rest = digits(el.value.slice(el.selectionEnd)).length;
+    var d = digits(el.value).replace(/^0+/, '').slice(0, 7);
+    var v = d ? (+d).toLocaleString('ko-KR') : '', pos = v.length;
+    el.value = v;
+    while (rest > 0 && pos > 0) { pos--; if (v[pos] !== ',') rest--; }
+    if (v[pos - 1] === ',') pos--;   /* 쉼표 바로 뒤에서 지우면 커서가 제자리에 멈추므로 쉼표 앞으로 */
+    el.setSelectionRange(pos, pos);
+  }
+
+  function updateCalc(form, changed) {
+    var f = form.elements, range = f.used, kind = $('input[name="kind"]:checked', form);
+    var term = +kind.dataset.term, byCms = kind.dataset.base === 'cms';
+    var out = function (k, text) { $('[data-out="' + k + '"]', form).textContent = text; };
+
+    if (changed === 'cms' || changed === 'price' || changed === 'extra') formatAmount(f[changed]);
+    if (changed === 'month') {   /* 개월 수를 직접 입력: 약정보다 크면 약정 개월로 맞춤 */
+      var m = digits(f.month.value);
+      if (m) range.value = Math.min(+m, term);
+      f.month.value = m && range.value;
+    }
+    if (changed === 'used') f.month.value = range.value;
+    if (+range.max !== term) {   /* 약정 길이가 다른 유형으로 바꾸면 해지 시점의 비율을 유지 (36개월 중 18 → 12개월 중 6) */
+      var keep = Math.round(range.value / range.max * term);
+      range.max = term; range.value = keep;
+      if (f.month.value) f.month.value = keep;
+    }
+
+    var amount = f[byCms ? 'cms' : 'price'], unitName = byCms ? '월 CMS' : '장비 대금';
+    var used = +range.value, left = term - used, unit = +digits(amount.value), extra = +digits(f.extra.value);
+    var ready = f.month.value !== '' && unit > 0;
+    var base = byCms ? left * unit : left * unit / term;
+    var net = Math.round(byCms ? base * 10 / 11 : base);   /* × 10 ÷ 11 은 ÷ 1.1 과 같음 */
+    var total = net + extra;
+    var step = left + '개월 × ' + won(unit) + (byCms ? '' : ' ÷ ' + term + '개월');
+
+    $$('[data-for]', form).forEach(function (s) { s.hidden = s.dataset.for !== kind.dataset.base; });
+    range.style.setProperty('--p', used / term);
+    range.setAttribute('aria-valuetext', '약정 ' + term + '개월 중 ' + used + '개월 납부');
+    f.month.classList.toggle('is-empty', f.month.value === '');
+    amount.parentNode.classList.toggle('is-empty', !unit);
+    $('.calc-copy', form).disabled = !ready;
+    $('.calc-done', form).textContent = '';
+    out('term', '약정 ' + term + '개월');
+    out('left', f.month.value === '' ? '' : '잔여 ' + left + '개월');
+
+    if (!ready) {
+      var need = f.month.value === '' ? '납부 개월을' : unitName + (byCms ? '를' : '을');
+      out('total', '–'); out('msg', need + ' 입력해 주세요');
+      ['r1', 'r2', 'r3', 'r4'].forEach(function (k) { out(k, '–'); });
+      out('sms', need + ' 입력하면 안내 문자가 여기에 정리됩니다.');
+      return;
+    }
+    out('total', won(total));
+    out('msg', left ? '부가세 제외 금액' : extra ? '약정을 모두 채워 추가 청구분만 남음' : '약정을 모두 채워 위약금 없음');
+    out('r1', term + ' − ' + used + ' = ' + left + '개월');
+    out('r2', step + ' = ' + won(base));
+    out('r3', byCms ? won(base) + ' ÷ 1.1 = ' + won(net) : '장비 대금 기준이라 나누지 않음');
+    out('r4', extra ? '+ ' + won(extra) + ' (그대로 더함)' : '없음');
+
+    var lines = ['[해지 위약금 안내]', '안녕하세요, 사장님.', '문의하신 해지 위약금 산정 내역입니다.', '',
+      (!left && extra ? '예상 청구 금액: ' : '예상 위약금: ') + won(total) + (total ? ' (부가세 제외)' : ''), '',
+      '· 계약 유형: ' + $('b', kind.parentNode).textContent,
+      '· 납부 개월: 약정 ' + term + '개월 중 ' + used + '개월',
+      '· 잔여 개월: ' + left + '개월'];
+    if (left) lines.push('· ' + unitName + ': ' + won(unit), '· 계산: ' + step + (byCms ? ' ÷ 1.1' : '') + ' = ' + won(net));
+    else lines.push('· 약정 기간을 모두 채워 위약금이 없습니다.');
+    if (extra) lines.push('· 추가 청구분: ' + won(extra));
+    if (left) lines.push('', '해지 예정일이 바뀌면 금액이 달라질 수 있습니다.');
+    out('sms', lines.join('\n'));
+
+    if (changed === 'kind') ['r2', 'r3'].forEach(function (k) {
+      var dd = $('[data-out="' + k + '"]', form);
+      dd.classList.remove('is-changed'); void dd.offsetWidth; dd.classList.add('is-changed');
+    });
+  }
+
+  /* 문자 내용 복사. 브라우저가 클립보드 기능을 막으면(파일을 직접 연 경우 등) 임시 글칸을 선택해 복사 */
+  function copyText(text, done) {
+    var fallback = function () {
+      var t = document.createElement('textarea'), back = document.activeElement, ok = false;
+      t.value = text; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      t.remove(); if (back) back.focus({ preventScroll: true });
+      done(ok);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    else fallback();
+  }
+  modalBody.addEventListener('input', function (e) {
+    var form = e.target.closest('.calc-form');
+    if (form) updateCalc(form, e.target.name);
+  });
+  modalBody.addEventListener('click', function (e) {
+    var btn = e.target.closest('.calc-copy');
+    if (!btn) return;
+    var form = btn.closest('.calc-form'), note = $('.calc-done', form);
+    copyText($('.calc-sms', form).textContent, function (ok) {
+      note.textContent = ok ? '복사했습니다' : '복사하지 못했습니다. 문자 내용을 직접 선택해 주세요';
+    });
+  });
+  modalBody.addEventListener('submit', function (e) { if (e.target.closest('.calc-form')) e.preventDefault(); });
 
   /* 9) 바닥글 연도 — 공개하는 해에 맞춰 자동으로 바뀜 */
   $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
