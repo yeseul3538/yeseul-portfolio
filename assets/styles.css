@@ -715,7 +715,7 @@ body.modal-open { overflow: hidden; }
 .calc-ends input:hover, .calc-field:hover { border-color: var(--ink); }
 .calc-ends input:focus, .calc-field:focus-within { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: 0; }
 .calc .is-empty { border-color: #b04a33; }   /* 꼭 필요한 값이 비었을 때 */
-.calc-money { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 22px 12px; }
+.calc-money { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); align-items: end; gap: 22px 12px; }   /* end: 이름이 두 줄이 돼도 입력 칸 높이를 맞춤 */
 
 .calc-res { padding: 24px 26px; background: var(--ink); color: var(--on-dark); }
 .calc-k { font-size: var(--fs-label); font-weight: 600; color: var(--accent-on-dark); }
