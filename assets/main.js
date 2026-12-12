@@ -221,6 +221,7 @@
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
     dropDeck();
+    hideToast();
     modalBody.innerHTML = '';
     if (lastFocused) lastFocused.focus({ preventScroll: true });
   }
@@ -300,13 +301,13 @@
     modalPanel.scrollTo({ top: deck.tops[i] - i * deck.step, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
   }
   /* 카드 안의 한 칸이 제목 줄 바로 아래에 오도록 이동. 카드 끝부분이면 다음 카드에 가리지 않는 데까지만 */
-  function goToPart(el) {
+  function goToPart(el, smooth) {
     var box = el.closest('.deck-body'), i = deck ? deck.bodies.indexOf(box) : -1;
     if (i < 0) return;
     var scale = modalPanel.getBoundingClientRect().height / modalPanel.offsetHeight;   /* 팝업이 열리며 커지는 중이면 1보다 작음 */
     var inside = (el.getBoundingClientRect().top - box.getBoundingClientRect().top) / scale;
     var first = deck.tops[i] - i * deck.step, last = deck.tops[i] + deck.h + box.offsetHeight - modalPanel.clientHeight;
-    modalPanel.scrollTop = Math.min(first + inside - 24, Math.max(first, last));
+    modalPanel.scrollTo({ top: Math.min(first + inside - 24, Math.max(first, last)), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
   }
   modalBody.addEventListener('click', function (e) {
     var head = e.target.closest('.deck-head');
@@ -329,12 +330,12 @@
     });
   });
 
-  /* 열린 팝업 안에서 class 이름이 같은 칸으로 이동하고, 그 안의 첫 입력에 포커스 */
-  function jumpTo(name) {
+  /* 열린 팝업 안에서 class 이름이 같은 칸으로 이동하고, 그 안의 첫 입력(없으면 문서 이름)에 포커스 */
+  function jumpTo(name, smooth) {
     var box = $('.' + name, modalBody);
     if (!box) return;
-    goToPart(box);
-    var first = $('input:checked', box);
+    goToPart(box, smooth);
+    var first = $('input:checked', box) || $('.spec-name', box);
     if (first) first.focus({ preventScroll: true });
   }
 
@@ -423,7 +424,7 @@
     var docBtn = e.target.closest('[data-doc]');
     if (docBtn) { openDoc(docBtn, lastFocused); return; }
     var jumpBtn = e.target.closest('[data-jump]');
-    if (jumpBtn) { jumpTo(jumpBtn.dataset.jump); return; }
+    if (jumpBtn) { jumpTo(jumpBtn.dataset.jump, true); return; }
     var backBtn = e.target.closest('[data-doc-back]');
     if (backBtn) {
       var card = document.getElementById(backBtn.dataset.docBack);
@@ -490,7 +491,6 @@
     f.month.classList.toggle('is-empty', f.month.value === '');
     amount.parentNode.classList.toggle('is-empty', !unit);
     $('.calc-copy', form).disabled = !ready;
-    $('.calc-done', form).textContent = '';
     out('term', '약정 ' + term + '개월');
     out('left', f.month.value === '' ? '' : '잔여 ' + left + '개월');
 
@@ -516,13 +516,29 @@
     if (left) lines.push('· ' + unitName + ': ' + won(unit), '· 계산: ' + step + (byCms ? ' ÷ 1.1' : '') + ' = ' + won(net));
     else lines.push('· 약정 기간을 모두 채워 위약금이 없습니다.');
     if (extra) lines.push('· 추가 청구분: ' + won(extra));
-    if (left) lines.push('', '해지 예정일이 바뀌면 금액이 달라질 수 있습니다.');
+    if (left) lines.push('', '차회 납부 내역에 따라 금액이 달라질 수 있습니다.');
     out('sms', lines.join('\n'));
 
     if (changed === 'kind') ['r2', 'r3'].forEach(function (k) {
       var dd = $('[data-out="' + k + '"]', form);
       dd.classList.remove('is-changed'); void dd.offsetWidth; dd.classList.add('is-changed');
     });
+  }
+
+  /* 토스트: 팝업 아래쪽에 잠깐 떴다가 사라지는 알림. 다시 부르면 처음부터 다시 뜸 */
+  var toast = $('#toast'), toastTimer = 0;
+  function showToast(text, ms, isFail) {
+    hideToast();
+    void toast.offsetWidth;
+    toast.textContent = text;
+    toast.classList.toggle('is-fail', !!isFail);
+    toast.classList.add('is-on');
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, ms);
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toast.classList.remove('is-on');
+    toast.textContent = '';
   }
 
   /* 문자 내용 복사. 브라우저가 클립보드 기능을 막으면(파일을 직접 연 경우 등) 임시 글칸을 선택해 복사 */
@@ -545,9 +561,9 @@
   modalBody.addEventListener('click', function (e) {
     var btn = e.target.closest('.calc-copy');
     if (!btn) return;
-    var form = btn.closest('.calc-form'), note = $('.calc-done', form);
-    copyText($('.calc-sms', form).textContent, function (ok) {
-      note.textContent = ok ? '복사했습니다' : '복사하지 못했습니다. 문자 내용을 직접 선택해 주세요';
+    copyText($('.calc-sms', btn.closest('.calc-form')).textContent, function (ok) {
+      if (ok) showToast('문자 내용을 복사했습니다', 2400);
+      else showToast('복사하지 못했습니다. 문자 내용을 직접 선택해 주세요', 5000, true);
     });
   });
   modalBody.addEventListener('submit', function (e) { if (e.target.closest('.calc-form')) e.preventDefault(); });
