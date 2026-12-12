@@ -637,7 +637,7 @@
           <h3>위약금 통합 계산기</h3>
           <p class="work-sub">계약서 버전마다 달랐던 위약금 계산식을 계산기 하나로 합친 영업·CX팀용 사내 툴 기획</p>
           <span class="work-meta parts"><span>아이샵케어</span><span>2024–2026</span><span>업무 툴 기획</span></span>
-          <button type="button" class="doc-jump" data-jump="calc" aria-haspopup="dialog">
+          <button type="button" class="doc-jump" data-jump="spec-proto" aria-haspopup="dialog">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 1.5h10v13H3z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.5 4.5h5M5.5 8h.01M8 8h.01M10.5 8h.01M5.5 11h.01M8 11h.01M10.5 11h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             프로토타입 보기
           </button>
@@ -687,7 +687,17 @@
             <li><div class="d-box">배포</div><p>사용자 가이드 작성, 사내 공지, CX팀 온보딩</p></li>
           </ol>
           <h4 class="d-label">개발 명세서</h4>
+          <ul class="spec-toc" aria-label="개발 명세서에 들어 있는 문서">
+            <li><button type="button" data-jump="spec-policy"><b>정책 정의서</b><span>계약 유형별 산정식</span></button></li>
+            <li><button type="button" data-jump="spec-proto"><b>프로토타입</b><span>산정 화면과 고객 안내 문자</span></button></li>
+            <li><button type="button" data-jump="spec-qa"><b>QA 결과서</b><span>보완 요구사항 11건</span></button></li>
+          </ul>
+          <div class="spec-doc spec-policy">
+          <h5 class="spec-name" tabindex="-1">정책 정의서</h5>
           <figure class="d-figure"><div class="d-figure-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 388" font-family="'Pretendard Variable',Pretendard,-apple-system,'Noto Sans CJK KR','Noto Sans KR',sans-serif" role="img" aria-label="계약 유형별 위약금 산정식: 오프라인, 온라인 갱신, 케어서비스는 잔여 개월 곱하기 월 CMS 나누기 1.1, 온라인 초회는 약정월에서 납부 개월을 뺀 값에 장비 대금 나누기 약정월을 곱함"><rect x="40" y="20" width="290" height="136" rx="8" fill="#ffffff" stroke="#d9d9d2" stroke-width="1.2"/><rect x="40" y="32" width="3" height="112" rx="1.5" fill="#145c43"/><text x="62" y="52" font-size="15" font-weight="700" fill="#141414" text-anchor="start">오프라인</text><text x="62" y="73" font-size="12.5" font-weight="500" fill="#66665f" text-anchor="start">초회·갱신 구분 없음</text><text x="62" y="108" font-size="15" font-weight="700" fill="#145c43" text-anchor="start">잔여 개월 × 월 CMS ÷ 1.1</text><rect x="350" y="20" width="290" height="136" rx="8" fill="#141414"/><text x="372" y="52" font-size="15" font-weight="700" fill="#ffffff" text-anchor="start">온라인 초회</text><text x="372" y="73" font-size="12.5" font-weight="500" fill="#9b9b93" text-anchor="start">최초 약정 기간 안에서 해지</text><text x="372" y="100" font-size="15" font-weight="700" fill="#7dbf9e" text-anchor="start">(약정월 − 납부 개월)</text><text x="372" y="121" font-size="15" font-weight="700" fill="#7dbf9e" text-anchor="start">× 장비 대금 ÷ 약정월</text><text x="372" y="142" font-size="11.5" font-weight="500" fill="#9b9b93" text-anchor="start">납부 개월 = CMS 총 청구액 ÷ 월 납입액</text><rect x="40" y="172" width="290" height="136" rx="8" fill="#ffffff" stroke="#d9d9d2" stroke-width="1.2"/><rect x="40" y="184" width="3" height="112" rx="1.5" fill="#145c43"/><text x="62" y="204" font-size="15" font-weight="700" fill="#141414" text-anchor="start">온라인 갱신</text><text x="62" y="225" font-size="12.5" font-weight="500" fill="#66665f" text-anchor="start">약정 후 12개월씩 자동 갱신</text><text x="62" y="260" font-size="15" font-weight="700" fill="#145c43" text-anchor="start">잔여 개월 × 월 CMS ÷ 1.1</text><rect x="350" y="172" width="290" height="136" rx="8" fill="#ffffff" stroke="#d9d9d2" stroke-width="1.2"/><rect x="350" y="184" width="3" height="112" rx="1.5" fill="#145c43"/><text x="372" y="204" font-size="15" font-weight="700" fill="#141414" text-anchor="start">케어서비스</text><text x="372" y="225" font-size="12.5" font-weight="500" fill="#66665f" text-anchor="start">최초 약정 기간 안에서 해지</text><text x="372" y="260" font-size="15" font-weight="700" fill="#145c43" text-anchor="start">잔여 개월 × 월 CMS ÷ 1.1</text><rect x="40" y="328" width="600" height="44" rx="8" fill="#eaf3ee" stroke="#7dbf9e" stroke-width="1.2"/><text x="60" y="355" font-size="13" font-weight="600" fill="#141414" text-anchor="start">최종 금액은 부가세 제외: CMS 기준 금액만 ÷1.1 (장비 대금·수기 추가 청구는 그대로)</text></svg></div><figcaption>계약 유형별 위약금 산정식 (온라인 초회만 장비 대금 기준)</figcaption></figure>
+          </div>
+          <div class="spec-doc spec-proto">
+          <h5 class="spec-name" tabindex="-1">프로토타입</h5>
           <!-- 계산기 프로토타입: 유형마다 data-term(약정 개월)·data-base(cms=월 CMS 기준, price=장비 대금 기준)만 바꾸면 계산과 문자가 함께 바뀜 -->
           <figure class="calc">
             <form class="calc-form" aria-label="위약금 계산기 프로토타입" autocomplete="off">
@@ -737,10 +747,9 @@
               </div>
               <div class="calc-send">
                 <div>
-                  <h5>고객 안내 문자</h5>
+                  <h6>고객 안내 문자</h6>
                   <p>계산한 내역이 고객에게 보낼 문자로 정리됩니다. 복사해서 문자 발송 창에 붙여 넣으면 됩니다.</p>
                   <button type="button" class="calc-copy">문자 내용 복사</button>
-                  <p class="calc-done" role="status"></p>
                 </div>
                 <p class="calc-sms" data-out="sms">[해지 위약금 안내]
 안녕하세요, 사장님.
@@ -754,12 +763,16 @@
 · 월 CMS: 33,000원
 · 계산: 18개월 × 33,000원 ÷ 1.1 = 540,000원
 
-해지 예정일이 바뀌면 금액이 달라질 수 있습니다.</p>
+차회 납부 내역에 따라 금액이 달라질 수 있습니다.</p>
               </div>
             </form>
             <figcaption>산정식과 문자 복사 기능을 퇴사 후 재구성한 프로토타입입니다. 실제 툴 화면이 아니며, 약정 기간과 처음 입력된 금액, 문자 문구는 예시입니다. 원 미만은 반올림합니다.</figcaption>
           </figure>
+          </div>
+          <div class="spec-doc spec-qa">
+          <h5 class="spec-name" tabindex="-1">QA 결과서</h5>
           <figure class="d-figure"><div class="d-figure-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 336" font-family="'Pretendard Variable',Pretendard,-apple-system,'Noto Sans CJK KR','Noto Sans KR',sans-serif" role="img" aria-label="위약금 계산기 QA 보완 요구 11건: STEP 1 계약 유형 3건, STEP 2·3 메인·추가 장비 5건, 기타 화면·안내 3건, 수정 5건과 추가 6건"><rect x="40" y="20" width="190" height="52" rx="8" fill="#ffffff" stroke="#d9d9d2" stroke-width="1.2"/><text x="56" y="42" font-size="12" font-weight="700" fill="#145c43" text-anchor="start">STEP 1</text><text x="56" y="61" font-size="14" font-weight="700" fill="#141414" text-anchor="start">계약 유형</text><text x="214" y="58" font-size="18" font-weight="700" fill="#141414" text-anchor="end">3건</text><rect x="40" y="88" width="37" height="18" rx="3" fill="#edede8"/><text x="47" y="101" font-size="11.5" font-weight="600" fill="#66665f" text-anchor="start">수정</text><text x="86" y="101" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">계약 시작일–해지 예정일</text><text x="86" y="119" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">계산식</text><rect x="40" y="142" width="37" height="18" rx="3" fill="#ffffff" stroke="#145c43" stroke-width="1"/><text x="47" y="155" font-size="11.5" font-weight="600" fill="#145c43" text-anchor="start">추가</text><text x="86" y="155" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">미설치 위약금 조건</text><rect x="40" y="178" width="37" height="18" rx="3" fill="#edede8"/><text x="47" y="191" font-size="11.5" font-weight="600" fill="#66665f" text-anchor="start">수정</text><text x="86" y="191" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">갱신·케어 미납액 입력</text><rect x="245" y="20" width="190" height="52" rx="8" fill="#141414"/><text x="261" y="42" font-size="12" font-weight="700" fill="#7dbf9e" text-anchor="start">STEP 2·3</text><text x="261" y="61" font-size="14" font-weight="700" fill="#ffffff" text-anchor="start">메인·추가 장비</text><text x="419" y="58" font-size="18" font-weight="700" fill="#ffffff" text-anchor="end">5건</text><rect x="245" y="88" width="37" height="18" rx="3" fill="#edede8"/><text x="252" y="101" font-size="11.5" font-weight="600" fill="#66665f" text-anchor="start">수정</text><text x="291" y="101" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">항목별 부가세 제외 재확인</text><rect x="245" y="124" width="37" height="18" rx="3" fill="#ffffff" stroke="#145c43" stroke-width="1"/><text x="252" y="137" font-size="11.5" font-weight="600" fill="#145c43" text-anchor="start">추가</text><text x="291" y="137" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">계약서 버전별 장비 대금</text><text x="291" y="155" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">자동 적용</text><rect x="245" y="178" width="37" height="18" rx="3" fill="#edede8"/><text x="252" y="191" font-size="11.5" font-weight="600" fill="#66665f" text-anchor="start">수정</text><text x="291" y="191" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">장비 목록</text><rect x="245" y="214" width="37" height="18" rx="3" fill="#ffffff" stroke="#145c43" stroke-width="1"/><text x="252" y="227" font-size="11.5" font-weight="600" fill="#145c43" text-anchor="start">추가</text><text x="291" y="227" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">추가 청구분 수기 입력</text><rect x="245" y="250" width="37" height="18" rx="3" fill="#ffffff" stroke="#145c43" stroke-width="1"/><text x="252" y="263" font-size="11.5" font-weight="600" fill="#145c43" text-anchor="start">추가</text><text x="291" y="263" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">무상 제공 서비스 구분선</text><rect x="450" y="20" width="190" height="52" rx="8" fill="#ffffff" stroke="#d9d9d2" stroke-width="1.2"/><text x="466" y="42" font-size="12" font-weight="700" fill="#145c43" text-anchor="start">기타</text><text x="466" y="61" font-size="14" font-weight="700" fill="#141414" text-anchor="start">화면·안내</text><text x="624" y="58" font-size="18" font-weight="700" fill="#141414" text-anchor="end">3건</text><rect x="450" y="88" width="37" height="18" rx="3" fill="#edede8"/><text x="457" y="101" font-size="11.5" font-weight="600" fill="#66665f" text-anchor="start">수정</text><text x="496" y="101" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">화면 1920×1080으로 확대</text><rect x="450" y="124" width="37" height="18" rx="3" fill="#ffffff" stroke="#145c43" stroke-width="1"/><text x="457" y="137" font-size="11.5" font-weight="600" fill="#145c43" text-anchor="start">추가</text><text x="496" y="137" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">위약금 고객 안내 템플릿</text><rect x="450" y="160" width="37" height="18" rx="3" fill="#ffffff" stroke="#145c43" stroke-width="1"/><text x="457" y="173" font-size="11.5" font-weight="600" fill="#145c43" text-anchor="start">추가</text><text x="496" y="173" font-size="12.5" font-weight="500" fill="#2c2c2a" text-anchor="start">산정식 고객 안내 템플릿</text><line x1="40" y1="288" x2="640" y2="288" stroke="#d9d9d2" stroke-width="1.2"/><rect x="40" y="302" width="37" height="18" rx="3" fill="#edede8"/><text x="47" y="315" font-size="11.5" font-weight="600" fill="#66665f" text-anchor="start">수정</text><text x="85" y="315" font-size="13" font-weight="700" fill="#141414" text-anchor="start">5건</text><rect x="110" y="302" width="37" height="18" rx="3" fill="#ffffff" stroke="#145c43" stroke-width="1"/><text x="117" y="315" font-size="11.5" font-weight="600" fill="#145c43" text-anchor="start">추가</text><text x="155" y="315" font-size="13" font-weight="700" fill="#141414" text-anchor="start">6건</text><text x="640" y="315" font-size="12.5" font-weight="500" fill="#66665f" text-anchor="end">1차 빌드 검증에서 나온 보완 요구</text></svg></div><figcaption>화면 단계별 QA 보완 요구 11건 (수정 5건, 추가 6건)</figcaption></figure>
+          </div>
           <div class="d-note accent">
             <h4>결과·산출물</h4>
             <ul>
@@ -1687,6 +1700,7 @@
     <button class="modal-close" id="modalClose" aria-label="닫기">&times;</button>
     <div class="modal-body" id="modalBody"></div>
   </div>
+  <p class="toast" id="toast" role="status"></p>
 </div>
 
 <script src="assets/main.js"></script>
