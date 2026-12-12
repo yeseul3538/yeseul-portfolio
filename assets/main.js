@@ -191,6 +191,7 @@
   /* 팝업 공통: 내용을 채우고 열기. 닫으면 연 버튼(카드)으로 포커스를 돌려줌 */
   function showModal(opener, content) {
     lastFocused = opener;
+    dropDeck();
     modalBody.innerHTML = '';
     modalBody.appendChild(content);
     modal.classList.add('open');
@@ -204,11 +205,14 @@
     var content = document.createDocumentFragment();
     var head = $('.work-side', card).cloneNode(true);
     $('h3', head).id = 'modalTitle';
+    head.classList.add('has-deck');
     content.appendChild(head);
     var body = document.createElement('div');
     body.innerHTML = $('.work-detail', card).innerHTML;
-    while (body.firstChild) content.appendChild(body.firstChild);
+    var made = buildDeck(body);
+    content.appendChild(made.el);
     showModal(opener || card, content);
+    startDeck(made);
   }
 
   function closeModal() {
@@ -216,15 +220,120 @@
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
+    dropDeck();
     modalBody.innerHTML = '';
     if (lastFocused) lastFocused.focus({ preventScroll: true });
   }
+
+  /* 7-0) 쌓이는 카드 — 프로젝트 팝업 본문을 구역별 카드로 묶음. 스크롤하면 다음 카드가 앞 카드를 덮고, 지나간 카드는 제목 줄만 위에 남음.
+          카드는 문제 정의·목표·역할 → 소제목(.d-label)마다 하나씩 → 결과(.d-note.accent) 순서로 자동으로 나뉨
+          제목 줄을 누르면 그 카드로 이동. 화면이 좁거나 낮으면 제목을 쌓지 않고 지금 카드의 제목 한 줄만 남김 */
+  var deck = null;
+  var deckWatch = window.ResizeObserver ? new ResizeObserver(function () { layoutDeck(); }) : null;
+
+  function buildDeck(body) {
+    var el = document.createElement('div'), heads = [], bodies = [];
+    el.className = 'deck';
+    var add = function (title) {
+      var i = heads.length, h = document.createElement('h4'), btn = document.createElement('button'), box = document.createElement('div');
+      h.className = 'deck-head'; h.style.zIndex = 100 + i;
+      btn.type = 'button'; btn.textContent = title; h.appendChild(btn);
+      box.className = 'deck-body'; box.style.zIndex = i;
+      el.appendChild(h); el.appendChild(box);
+      heads.push(h); bodies.push(box);
+    };
+    add('문제 정의·목표·역할');
+    Array.prototype.slice.call(body.children).forEach(function (node) {
+      if (node.matches('.d-label')) { add(node.textContent.trim()); return; }
+      if (node.matches('.d-note.accent')) {   /* 상자 안 제목은 카드 제목 줄로 옮김 */
+        var title = $('h4', node);
+        add(title.textContent.trim());
+        node.removeChild(title);
+      }
+      bodies[bodies.length - 1].appendChild(node);
+    });
+    return { el: el, heads: heads, bodies: bodies, tops: [], step: 0, h: 0 };
+  }
+
+  function startDeck(made) {
+    deck = made;
+    layoutDeck();
+    if (deckWatch) { deckWatch.observe(modalPanel); deck.bodies.forEach(function (b) { deckWatch.observe(b); }); }
+  }
+  function dropDeck() {
+    deck = null;
+    if (deckWatch) deckWatch.disconnect();
+    modal.classList.remove('deck-single');
+  }
+
+  /* 카드마다 멈출 자리를 계산. 화면보다 긴 카드는 끝까지 읽은 뒤에 멈춤 */
+  function layoutDeck() {
+    if (!deck) return;
+    var view = modalPanel.clientHeight;
+    var stacked = window.innerWidth > 760 && deck.heads.length * 40 <= view * 0.35;   /* 쌓인 제목이 팝업 높이의 35%를 넘지 않을 때만 */
+    modal.classList.toggle('deck-single', !stacked);
+    var h = deck.h = deck.heads[0].offsetHeight, y = deck.el.offsetTop;
+    deck.step = stacked ? h : 0;
+    deck.heads.forEach(function (head, i) {
+      var box = deck.bodies[i], size = box.offsetHeight;
+      deck.tops[i] = y; y += h + size;
+      head.style.top = i * deck.step + 'px';
+      box.style.top = Math.min(i * deck.step + h, view - size) + 'px';
+    });
+    markDeck();
+  }
+
+  /* 지금 읽는 카드의 제목 줄을 표시 */
+  function markDeck() {
+    if (!deck) return;
+    var y = modalPanel.scrollTop, view = modalPanel.clientHeight, now = 0;
+    deck.tops.forEach(function (top, i) { if (top - y <= Math.max(i * deck.step, view * 0.4)) now = i; });
+    if (y > 0 && y + view >= modalPanel.scrollHeight - 2) now = deck.tops.length - 1;
+    deck.heads.forEach(function (head, i) {
+      head.classList.toggle('is-on', i === now);
+      if (i === now) head.firstChild.setAttribute('aria-current', 'true'); else head.firstChild.removeAttribute('aria-current');
+    });
+  }
+  modalPanel.addEventListener('scroll', markDeck, { passive: true });
+
+  function goToCard(i, smooth) {
+    modalPanel.scrollTo({ top: deck.tops[i] - i * deck.step, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+  }
+  /* 카드 안의 한 칸이 제목 줄 바로 아래에 오도록 이동. 카드 끝부분이면 다음 카드에 가리지 않는 데까지만 */
+  function goToPart(el) {
+    var box = el.closest('.deck-body'), i = deck ? deck.bodies.indexOf(box) : -1;
+    if (i < 0) return;
+    var scale = modalPanel.getBoundingClientRect().height / modalPanel.offsetHeight;   /* 팝업이 열리며 커지는 중이면 1보다 작음 */
+    var inside = (el.getBoundingClientRect().top - box.getBoundingClientRect().top) / scale;
+    var first = deck.tops[i] - i * deck.step, last = deck.tops[i] + deck.h + box.offsetHeight - modalPanel.clientHeight;
+    modalPanel.scrollTop = Math.min(first + inside - 24, Math.max(first, last));
+  }
+  modalBody.addEventListener('click', function (e) {
+    var head = e.target.closest('.deck-head');
+    if (head && deck) goToCard(deck.heads.indexOf(head), true);
+  });
+
+  /* Tab으로 이동한 칸이 다른 카드에 덮여 있으면 보이는 자리로 스크롤 */
+  var byTab = false;
+  modal.addEventListener('keydown', function (e) { byTab = e.key === 'Tab'; });
+  modal.addEventListener('pointerdown', function () { byTab = false; });
+  modalBody.addEventListener('focusin', function (e) {
+    var el = e.target, box = byTab && deck && el.closest('.deck-body');
+    if (!box) return;
+    requestAnimationFrame(function () {
+      if (!deck || document.activeElement !== el) return;
+      var i = deck.bodies.indexOf(box), r = el.getBoundingClientRect(), p = modalPanel.getBoundingClientRect();
+      var next = deck.heads[i + 1];
+      var bottom = next ? Math.min(p.bottom, next.getBoundingClientRect().top) : p.bottom;
+      if (r.top < p.top + i * deck.step + deck.h || r.bottom > bottom) goToPart(el);
+    });
+  });
 
   /* 열린 팝업 안에서 class 이름이 같은 칸으로 이동하고, 그 안의 첫 입력에 포커스 */
   function jumpTo(name) {
     var box = $('.' + name, modalBody);
     if (!box) return;
-    modalPanel.scrollTop = box.offsetTop - 24;
+    goToPart(box);
     var first = $('input:checked', box);
     if (first) first.focus({ preventScroll: true });
   }
@@ -293,7 +402,7 @@
     });
   }
   /* 8-1-1) 기획 문서 바로 보기(프로젝트 섹션 머리): 정의서(data-doc)·기획서(data-plan)는 문서를 바로 띄우고,
-            data-card는 그 프로젝트 팝업을 열어 data-label과 같은 이름의 구역(예: 05 '개발 명세서')으로 이동 */
+            data-card는 그 프로젝트 팝업을 열어 data-label과 같은 이름의 카드(예: 05 '개발 명세서')로 이동 */
   var docIndex = $('.doc-index');
   if (docIndex) {
     docIndex.addEventListener('click', function (e) {
@@ -304,8 +413,7 @@
       var card = document.getElementById(btn.dataset.card || '');
       if (!card) return;
       openModal(card, btn);
-      var label = $$('.d-label', modalBody).filter(function (h) { return h.textContent.trim() === btn.dataset.label; })[0];
-      if (label) modalPanel.scrollTop = label.offsetTop - 24;
+      deck.heads.forEach(function (h, i) { if (h.textContent === btn.dataset.label) goToCard(i); });
     });
   }
 

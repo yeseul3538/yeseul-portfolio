@@ -460,13 +460,34 @@ body > footer { background: var(--ink); border-top: 1px solid rgba(242, 242, 238
   background: var(--paper); border: 1px solid var(--line-2); color: var(--ink); transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 .modal-close:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.modal-body { padding: 56px 64px 64px; }
+.modal-body { --side: 64px; --end: 64px; padding: 56px var(--side) var(--end); isolation: isolate; }   /* isolation: 쌓인 제목 줄이 닫기 버튼 위로 올라오지 않게 */
 body.modal-open { overflow: hidden; }
 
 /* 팝업 머리글 (카드의 work-side 를 복사해 씀). 한 줄 요약은 아래 문제 정의와 겹쳐 숨김 */
 .modal-body .work-side { padding: 0 48px 32px 0; border-bottom: 1px solid var(--ink); }
 .modal-body .work-side h3 { font-family: var(--serif); font-size: var(--fs-h2); line-height: 1.3; letter-spacing: -0.035em; }
 .modal-body .work-pal { display: none; }
+
+/* 쌓이는 카드: 제목 줄과 본문이 각각 멈춤(sticky). 멈출 자리(top)와 순서(z-index)는 main.js 7-0이 넣음 */
+.modal-body .work-side.has-deck { border-bottom: 0; }
+.deck { margin: 0 calc(var(--side) * -1) calc(var(--end) * -1); }
+.deck-head { position: sticky; height: 40px; background: var(--paper-2); border-top: 1px solid var(--line-2); box-shadow: 0 -16px 24px -20px rgba(20, 20, 20, 0.4); }
+.deck-head button {
+  display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; padding: 0 var(--side); background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: var(--fs-body); font-weight: 600; letter-spacing: -0.02em; text-align: left; color: var(--muted); transition: color 0.2s;
+}
+.deck-head button::before { content: ""; flex: none; width: 7px; height: 7px; background: var(--line-2); transition: background-color 0.2s; }
+.deck-head button:hover, .deck-head.is-on button { color: var(--ink); }
+.deck-head.is-on button::before { background: var(--accent); }
+.deck-head button:focus-visible { outline-offset: -4px; }
+.deck-body { position: sticky; padding: 36px var(--side) 56px; background: var(--paper); box-shadow: 0 -2px 0 var(--paper); }   /* 그림자 2px: 제목 줄과의 소수점 틈으로 앞 카드 글자가 비치지 않게 */
+.deck-body:last-child { padding-bottom: var(--end); }
+.deck-body > :first-child { margin-top: 0; }
+.deck-body > :last-child { margin-bottom: 0; }
+/* 좁거나 낮은 화면: 제목을 쌓지 않고 지금 카드의 제목만 한 줄. 닫기 버튼은 그 줄 안으로 */
+.modal.deck-single .deck-head { height: 52px; }
+.modal.deck-single .deck-head button { padding-right: 68px; }
+.modal.deck-single .modal-close { top: 6px; }
 
 /* 문제 정의 | 목표 2단 */
 .d-pair { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; margin-top: 40px; }
@@ -784,7 +805,8 @@ body.modal-open { overflow: hidden; }
   .cert-group { display: block; padding-top: 24px; }
   .cert-group-head { margin-bottom: 16px; }
 
-  .modal-body { padding: 48px 22px 40px; }
+  .modal-body { --side: 22px; --end: 40px; padding-top: 48px; }
+  .deck-body { padding-block: 28px 40px; }
   .modal-body .work-side { padding-right: 44px; }
   .d-pair { grid-template-columns: 1fr; gap: 32px; }
   .d-note.d-roles ul { grid-template-columns: 1fr; }
@@ -871,5 +893,6 @@ body.modal-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .deck-body { position: static; }   /* 카드가 덮이는 움직임 없이 제목 줄만 남김 */
   *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
 }
