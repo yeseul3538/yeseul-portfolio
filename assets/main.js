@@ -226,7 +226,8 @@
     if (lastFocused) lastFocused.focus({ preventScroll: true });
   }
 
-  /* 7-0) 쌓이는 카드 — 프로젝트 팝업 본문을 구역별 카드로 묶음. 스크롤하면 다음 카드가 앞 카드를 덮고, 지나간 카드는 제목 줄만 위에 남음.
+  /* 7-0) 구역별 카드 — 프로젝트 팝업 본문을 구역별 카드로 묶음. 본문은 평소처럼 스크롤되고, 지나간 카드는 제목 줄만 위에 쌓여 남음.
+          본문을 멈춰 세우면(sticky) 읽던 글을 다음 카드가 덮으므로 제목 줄만 멈춤
           카드는 문제 정의·목표·역할 → 소제목(.d-label)마다 하나씩 → 결과(.d-note.accent) 순서로 자동으로 나뉨
           제목 줄을 누르면 그 카드로 이동. 화면이 좁거나 낮으면 제목을 쌓지 않고 지금 카드의 제목 한 줄만 남김 */
   var deck = null;
@@ -239,7 +240,7 @@
       var i = heads.length, h = document.createElement('h4'), btn = document.createElement('button'), box = document.createElement('div');
       h.className = 'deck-head'; h.style.zIndex = 100 + i;
       btn.type = 'button'; btn.textContent = title; h.appendChild(btn);
-      box.className = 'deck-body'; box.style.zIndex = i;
+      box.className = 'deck-body';
       el.appendChild(h); el.appendChild(box);
       heads.push(h); bodies.push(box);
     };
@@ -267,7 +268,7 @@
     modal.classList.remove('deck-single');
   }
 
-  /* 카드마다 멈출 자리를 계산. 화면보다 긴 카드는 끝까지 읽은 뒤에 멈춤 */
+  /* 카드마다 제목 줄이 멈출 자리를 계산 */
   function layoutDeck() {
     if (!deck) return;
     var view = modalPanel.clientHeight;
@@ -276,10 +277,8 @@
     var h = deck.h = deck.heads[0].offsetHeight, y = deck.el.offsetTop;
     deck.step = stacked ? h : 0;
     deck.heads.forEach(function (head, i) {
-      var box = deck.bodies[i], size = box.offsetHeight;
-      deck.tops[i] = y; y += h + size;
+      deck.tops[i] = y; y += h + deck.bodies[i].offsetHeight;
       head.style.top = i * deck.step + 'px';
-      box.style.top = Math.min(i * deck.step + h, view - size) + 'px';
     });
     markDeck();
   }
@@ -300,21 +299,20 @@
   function goToCard(i, smooth) {
     modalPanel.scrollTo({ top: deck.tops[i] - i * deck.step, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
   }
-  /* 카드 안의 한 칸이 제목 줄 바로 아래에 오도록 이동. 카드 끝부분이면 다음 카드에 가리지 않는 데까지만 */
+  /* 카드 안의 한 칸이 제목 줄 바로 아래에 오도록 이동 */
   function goToPart(el, smooth) {
     var box = el.closest('.deck-body'), i = deck ? deck.bodies.indexOf(box) : -1;
     if (i < 0) return;
     var scale = modalPanel.getBoundingClientRect().height / modalPanel.offsetHeight;   /* 팝업이 열리며 커지는 중이면 1보다 작음 */
     var inside = (el.getBoundingClientRect().top - box.getBoundingClientRect().top) / scale;
-    var first = deck.tops[i] - i * deck.step, last = deck.tops[i] + deck.h + box.offsetHeight - modalPanel.clientHeight;
-    modalPanel.scrollTo({ top: Math.min(first + inside - 24, Math.max(first, last)), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+    modalPanel.scrollTo({ top: deck.tops[i] - i * deck.step + inside - 24, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
   }
   modalBody.addEventListener('click', function (e) {
     var head = e.target.closest('.deck-head');
     if (head && deck) goToCard(deck.heads.indexOf(head), true);
   });
 
-  /* Tab으로 이동한 칸이 다른 카드에 덮여 있으면 보이는 자리로 스크롤 */
+  /* Tab으로 이동한 칸이 제목 줄에 가려 있으면 보이는 자리로 스크롤 */
   var byTab = false;
   modal.addEventListener('keydown', function (e) { byTab = e.key === 'Tab'; });
   modal.addEventListener('pointerdown', function () { byTab = false; });
@@ -324,9 +322,7 @@
     requestAnimationFrame(function () {
       if (!deck || document.activeElement !== el) return;
       var i = deck.bodies.indexOf(box), r = el.getBoundingClientRect(), p = modalPanel.getBoundingClientRect();
-      var next = deck.heads[i + 1];
-      var bottom = next ? Math.min(p.bottom, next.getBoundingClientRect().top) : p.bottom;
-      if (r.top < p.top + i * deck.step + deck.h || r.bottom > bottom) goToPart(el);
+      if (r.top < p.top + i * deck.step + deck.h || r.bottom > p.bottom) goToPart(el);
     });
   });
 
