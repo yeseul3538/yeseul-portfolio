@@ -531,6 +531,23 @@ body.modal-open { overflow: hidden; }
 .d-figure figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-label); line-height: 1.6; color: var(--sub); }
 .d-figure figcaption:empty { display: none; }   /* 설명을 비우면 빈 줄을 숨김 */
 
+/* 01·07·08 DB 구축·관리: 모은 데이터 → 기준 → 꺼내 쓴 곳 3칸 구조도 */
+.db-lead { margin-bottom: 20px; font-size: var(--fs-body); line-height: 1.7; }
+.db-map { margin: 0 0 24px; padding: 24px 24px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; }
+.db-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.db-col { position: relative; padding: 14px 16px 6px; border: 1px solid var(--line-2); border-radius: 2px; }
+.db-col + .db-col::before { content: "→"; position: absolute; top: 50%; left: -33px; width: 32px; transform: translateY(-50%); text-align: center; line-height: 1; color: var(--accent); }
+.db-col p { padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: var(--fs-label); font-weight: 600; line-height: 1.5; color: var(--accent); }
+.db-col li { padding: 9px 0; line-height: 1.5; }
+.db-col li + li { border-top: 1px solid var(--line); }
+.db-col b { display: block; font-size: var(--fs-body); font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+.db-col small { display: block; font-size: var(--fs-label); color: var(--sub); }
+.db-col.is-core { background: var(--ink); border-color: var(--ink); }
+.db-col.is-core p, .db-col.is-core li + li { border-color: var(--line-dark); }
+.db-col.is-core p, .db-col.is-core small { color: var(--accent-on-dark); }
+.db-col.is-core b { color: var(--paper); }
+.db-map figcaption { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-label); line-height: 1.6; color: var(--sub); }
+
 /* 05 개발 명세서: 카드 안에 든 문서 3개(정책 정의서·프로토타입·QA 결과서)의 목차와 문서 이름 */
 .spec-toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line-2); border-radius: 2px; }
 .spec-toc li + li { border-left: 1px solid var(--line); }
@@ -864,6 +881,10 @@ body.modal-open { overflow: hidden; }
   .d-doc { flex-direction: column; align-items: stretch; gap: 16px; padding: 20px 20px 22px; }
   .rq-mock { padding: 16px 14px 14px; }
   .rq-mock-bar, .rq-mock table { min-width: 520px; }
+  /* DB 구조도: 위에서 아래로 쌓음 */
+  .db-map { padding: 16px 14px 14px; }
+  .db-cols { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .db-col + .db-col::before { content: "↓"; top: -26px; left: 0; width: 100%; transform: none; }
   /* 05 개발 명세서 목차: 한 줄에 문서 하나 */
   .spec-toc { grid-template-columns: minmax(0, 1fr); }
   .spec-toc li + li { border-left: 0; border-top: 1px solid var(--line); }
